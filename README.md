@@ -1,31 +1,32 @@
-# Isaac Chong (`5g15.github.io`)
+# React + TypeScript + Vite
 
-Personal brand, research writing, and achievement website for **Isaac Chong (`@5g15isaac`)**, built with React, TypeScript, Vite, Tailwind CSS v4, and Framer Motion.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Local Development
+Currently, two official plugins are available:
 
-```bash
-npm install
-npm run dev
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
 ```
 
-## Production Build & Typecheck
-
-```bash
-npm run typecheck
-npm run build
-npm run preview
-```
-
-## Updating Content
-
-All profile metadata, research essays, project case studies, and academic accolades live in a single strongly typed module:
-
-- `src/data/portfolioData.ts`
-- `src/types/portfolio.ts`
-
-## GitHub Pages Deployment (`5g15.github.io`)
-
-1. Push this repository to `https://github.com/5g15/5g15.github.io` on the `main` branch.
-2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
-3. The included workflow at `.github/workflows/deploy.yml` installs dependencies, runs `npm run build` (`base: '/'`), and publishes `dist/` automatically on every push to `main`.
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

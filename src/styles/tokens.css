@@ -1,0 +1,157 @@
+:root {
+  /* Scale unit: 1 design px at 1440 x 900 (shrinks below 760 design px tall) */
+  --u: min(100vw / 1440, 100svh / 760);
+
+  /* Colors */
+  --sky-0: #c8e6ff;
+  --sky-1: #a3cae6;
+  --sky-2: #7eadcd;
+  --sky-3: #5799cf;
+  --sky-4: #3085d2;
+  --sky-5: #236cb5;
+  --sky-6: #184d8a;
+  --white: #ffffff;
+  --white-muted: rgba(255, 255, 255, 0.78);
+  --white-subtle: rgba(255, 255, 255, 0.56);
+  --hairline: rgba(255, 255, 255, 0.22);
+  --lime: #d0f24b;
+  --ink: #17242b;
+  --black: #000000;
+  --glass-fill: rgba(255, 255, 255, 0.06);
+  --glass-fill-card: rgba(255, 255, 255, 0.09);
+  --glass-fill-strong: rgba(255, 255, 255, 0.15);
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-edge-soft: rgba(255, 255, 255, 0.12);
+  --cursor: rgba(255, 255, 255, 0.5);
+
+  /* Section surface backdrop continuing smoothly from the hero sky horizon */
+  --sections-bg:
+    radial-gradient(
+      ellipse 100% 34rem at 50% 0%,
+      var(--sky-0) 0%,
+      rgba(163, 202, 230, 0.65) 26%,
+      rgba(87, 153, 207, 0) 70%
+    ),
+    linear-gradient(
+      180deg,
+      var(--sky-3) 0%,
+      var(--sky-4) 24%,
+      var(--sky-5) 68%,
+      var(--sky-6) 100%
+    );
+
+  --card-radius: 28px;
+
+  /* Background gradient */
+  --bg-gradient: radial-gradient(
+    ellipse 100% 100% at 50% 100%,
+    var(--sky-0) 0%,
+    var(--sky-1) 27.5%,
+    var(--sky-2) 55%,
+    var(--sky-3) 77.5%,
+    var(--sky-4) 100%
+  );
+
+  /* Typography */
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+
+  --display-serif-size: calc(184 * var(--u));
+  --display-serif-tracking: -0.06em;
+
+  --display-sans-size: calc(170 * var(--u));
+  --display-sans-tracking: -0.06em;
+
+  --body-size: calc(20 * var(--u));
+  --body-leading: calc(22 * var(--u));
+  --body-tracking: -0.02em;
+
+  --small-size: calc(18 * var(--u));
+  --small-tracking: -0.03em;
+
+  --nav-size: calc(14 * var(--u));
+  --nav-tracking: -0.02em;
+
+  --button-size: calc(18 * var(--u));
+  --button-tracking: -0.04em;
+
+  /* Spacing & Shape */
+  --page-edge: calc(28 * var(--u));
+  --pill-radius: 99px;
+  --nav-height: calc(50 * var(--u));
+  --nav-top: calc(28 * var(--u));
+  --nav-pill-pad-x: calc(28 * var(--u));
+  --nav-pill-gap: calc(31 * var(--u));
+  --menu-pad-x: calc(24 * var(--u));
+  --wordmark-width: calc(90 * var(--u));
+  --wordmark-height: calc(30 * var(--u));
+
+  --headline-top: calc(114.5 * var(--u));
+  --headline-gap: calc(8 * var(--u));
+  --top-group-gap: calc(28 * var(--u));
+
+  --lead-width: calc(319 * var(--u));
+  --lead-right: calc(34 * var(--u));
+  --lead-top: calc(162 * var(--u));
+
+  --action-width: calc(325 * var(--u));
+  --action-bottom: calc(89 * var(--u));
+  --action-gap: calc(28 * var(--u));
+
+  --cta-width: calc(207 * var(--u));
+  --cta-height: calc(61 * var(--u));
+
+  --arrow-circle: calc(33 * var(--u));
+  --arrow-size: calc(18 * var(--u));
+  --scroll-gap: calc(12 * var(--u));
+
+  --counter-right: calc(40 * var(--u));
+  --counter-bottom: calc(38 * var(--u));
+
+  --cursor-size: calc(40 * var(--u));
+
+  /* Blur & Borders (CSS px) */
+  --glass-border-width: 1px;
+  --glass-blur: 12px;
+  --cursor-blur: 4px;
+
+  /* UI transitions */
+  --hover-duration: 200ms;
+  --hover-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cursor-fade-duration: 200ms;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --u: min(100vw / 415, 100svh / 760);
+
+    --bg-gradient: radial-gradient(
+      ellipse 263% 100% at 50% 100%,
+      var(--sky-0) 0%,
+      var(--sky-1) 15.9%,
+      var(--sky-2) 31.8%,
+      var(--sky-3) 58.4%,
+      var(--sky-4) 85%
+    );
+
+    --display-serif-size: calc(79.3 * var(--u));
+    --display-sans-size: calc(73.2 * var(--u));
+
+    --body-size: calc(16 * var(--u));
+    --body-leading: calc(20 * var(--u));
+
+    --small-size: calc(16 * var(--u));
+    --nav-size: calc(16 * var(--u));
+
+    --page-edge: calc(20 * var(--u));
+    --nav-height: calc(43 * var(--u));
+    --nav-top: calc(47 * var(--u));
+    --menu-pad-x: calc(20 * var(--u));
+
+    --headline-top: calc(126.7 * var(--u));
+    --action-bottom: calc(98 * var(--u));
+
+    --counter-right: calc(20 * var(--u));
+    --counter-bottom: calc(24 * var(--u));
+  }
+}

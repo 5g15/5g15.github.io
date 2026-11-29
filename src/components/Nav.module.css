@@ -1,0 +1,219 @@
+.topScrim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--nav-top) + var(--nav-height) + 28px);
+  background: linear-gradient(
+    180deg,
+    rgba(28, 92, 160, 0.5) 0%,
+    rgba(28, 92, 160, 0.16) 62%,
+    rgba(28, 92, 160, 0) 100%
+  );
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms var(--hover-ease);
+}
+
+.topScrimVisible {
+  opacity: 1;
+}
+
+.nav {
+  position: fixed;
+  top: var(--nav-top);
+  left: var(--page-edge);
+  right: var(--page-edge);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wordmark,
+.pill,
+.menuButton {
+  pointer-events: auto;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--wordmark-width);
+  height: var(--wordmark-height);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(40 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--white);
+  white-space: nowrap;
+  transition: opacity var(--hover-duration) var(--hover-ease);
+}
+
+.wordmark:hover {
+  opacity: 0.6;
+}
+
+.glass {
+  position: relative;
+  border-radius: var(--pill-radius);
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--glass-border-width);
+  background: linear-gradient(
+    100deg,
+    var(--glass-edge) 0%,
+    var(--glass-edge-soft) 22%,
+    var(--glass-edge-soft) 78%,
+    var(--glass-edge) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  height: var(--nav-height);
+  padding: 0 var(--nav-pill-pad-x);
+  gap: var(--nav-pill-gap);
+}
+
+.link {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--nav-size);
+  letter-spacing: var(--nav-tracking);
+  line-height: 1;
+  color: var(--white);
+  white-space: nowrap;
+  transition: opacity var(--hover-duration) var(--hover-ease);
+}
+
+.link:hover {
+  opacity: 0.6;
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--nav-height);
+  padding: 0 var(--menu-pad-x);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--nav-size);
+  letter-spacing: var(--nav-tracking);
+  line-height: 1;
+  color: var(--white);
+  white-space: nowrap;
+  transition: background-color var(--hover-duration) var(--hover-ease);
+}
+
+.menuButton:hover {
+  background: var(--glass-fill-strong);
+}
+
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: rgba(16, 48, 86, 0.45);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: calc(var(--nav-top) + var(--nav-height) + 14px) var(--page-edge) 24px;
+}
+
+.drawerPanel {
+  width: min(360px, 100%);
+  border-radius: var(--card-radius);
+  background: rgba(25, 84, 146, 0.82);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.drawerList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawerLink {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  color: var(--white);
+  transition: background-color var(--hover-duration) var(--hover-ease);
+}
+
+.drawerLink:hover {
+  background: var(--glass-fill-strong);
+}
+
+.drawerIndex {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+
+.drawerLabel {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.drawerSocials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+.drawerSocialLink {
+  font-size: 13px;
+  color: var(--white-muted);
+  transition: opacity var(--hover-duration) var(--hover-ease);
+}
+
+.drawerSocialLink:hover {
+  opacity: 0.6;
+}
+
+@media (max-width: 1023px) {
+  .pill {
+    display: none;
+  }
+
+  .menuButton {
+    background: var(--glass-fill-strong);
+  }
+}

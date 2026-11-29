@@ -1,0 +1,15 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  border-radius: 50%;
+  background: var(--cursor);
+  backdrop-filter: blur(var(--cursor-blur));
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity var(--cursor-fade-duration) linear;
+  will-change: transform, opacity;
+}
