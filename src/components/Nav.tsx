@@ -1,4 +1,5 @@
 import { useEffect, useState, type Ref } from "react";
+import { safeHref } from "../lib/safeUrl";
 import styles from "./Nav.module.css";
 
 interface NavProps {
@@ -59,7 +60,7 @@ export function Nav({ ref }: NavProps) {
           {NAV_LINKS.map((item) => (
             <a
               key={item.label}
-              href={item.href}
+              href={safeHref(item.href)}
               className={styles.link}
               {...(item.external
                 ? { target: "_blank", rel: "noopener noreferrer" }

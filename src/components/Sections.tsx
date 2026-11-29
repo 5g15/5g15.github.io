@@ -9,6 +9,7 @@ import {
   type EssayFilter,
   type EssayItem,
 } from "../data/content";
+import { safeHref } from "../lib/safeUrl";
 import styles from "./Sections.module.css";
 
 export function Sections() {
@@ -95,7 +96,7 @@ export function Sections() {
               {SOCIAL_LINKS.map((link) => (
                 <a
                   key={link.label}
-                  href={link.href}
+                  href={safeHref(link.href)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${styles.glass} ${styles.socialPill}`}
@@ -184,7 +185,7 @@ export function Sections() {
                     {project.links.map((item) => (
                       <a
                         key={item.href}
-                        href={item.href}
+                        href={safeHref(item.href)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.limeLink}
@@ -234,7 +235,7 @@ export function Sections() {
                     {item.links.map((link) => (
                       <a
                         key={link.href}
-                        href={link.href}
+                        href={safeHref(link.href)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`${styles.glass} ${styles.compactPill}`}
@@ -426,7 +427,7 @@ export function Sections() {
             {selectedEssay.externalLink && (
               <div className={styles.modalFooter}>
                 <a
-                  href={selectedEssay.externalLink.href}
+                  href={safeHref(selectedEssay.externalLink.href)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.limeLink}

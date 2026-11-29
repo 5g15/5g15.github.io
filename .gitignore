@@ -1,5 +1,21 @@
+# Dependencies & build outputs
 node_modules
 dist
 dist-ssr
+coverage
+
+# Environment files & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# Local tooling & OS files
 *.local
+*.log
 .DS_Store
+.vscode/
