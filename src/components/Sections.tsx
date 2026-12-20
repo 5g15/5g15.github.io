@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { Code2, FlaskConical, Sprout } from "lucide-react";
 import {
   ACHIEVEMENTS,
+  CRAFTLINE_URL,
   ESSAYS,
   ESSAY_FILTERS,
   PROJECTS,
@@ -8,9 +10,31 @@ import {
   SOCIAL_LINKS,
   type EssayFilter,
   type EssayItem,
+  type ProjectTheme,
 } from "../data/content";
 import { safeHref } from "../lib/safeUrl";
+import { ProjectCardFrame } from "./ProjectCardFrame";
 import styles from "./Sections.module.css";
+
+function renderProjectBadgeIcon(theme: ProjectTheme) {
+  switch (theme) {
+    case "botanical":
+      return <Sprout size={14} strokeWidth={1.75} aria-hidden="true" />;
+    case "science":
+      return <FlaskConical size={14} strokeWidth={1.75} aria-hidden="true" />;
+    case "studio":
+      return <Code2 size={14} strokeWidth={1.75} aria-hidden="true" />;
+    default:
+      return null;
+  }
+}
+
+function renderScientificNames(text: string) {
+  const parts = text.split(/(Peperomia pellucida)/g);
+  return parts.map((part, i) =>
+    part === "Peperomia pellucida" ? <em key={i}>{part}</em> : part,
+  );
+}
 
 export function Sections() {
   const [activeFilter, setActiveFilter] = useState<EssayFilter>("All");
@@ -147,54 +171,71 @@ export function Sections() {
           {PROJECTS.map((project) => (
             <article
               key={project.id}
+              data-project-card=""
+              data-theme={project.theme}
               className={`${styles.glass} ${styles.projectCard}`}
               data-reveal
             >
-              <div className={styles.cardTopRow}>
-                <span className={styles.metaBadge}>
-                  {project.index} · {project.category}
-                </span>
-                <span className={styles.metaMuted}>{project.date}</span>
-              </div>
+              <ProjectCardFrame theme={project.theme} />
 
-              <h3 className={styles.projectTitle}>{project.title}</h3>
-              <p className={styles.projectSubtitle}>{project.subtitle}</p>
-              <p className={styles.prose}>{project.summary}</p>
-
-              <p className={styles.thesisBox}>{project.thesis}</p>
-
-              <div className={styles.metricsRow}>
-                {project.metrics.map((metric) => (
-                  <div key={metric.label} className={styles.metricCell}>
-                    <span className={styles.metricLabel}>{metric.label}</span>
-                    <span className={styles.metricValue}>{metric.value}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className={styles.projectFooter}>
-                <div className={styles.tagList}>
-                  {project.tags.map((tag) => (
-                    <span key={tag} className={styles.tagChip}>
-                      {tag}
+              <div className={styles.projectCardContent}>
+                <div className={styles.cardTopRow}>
+                  <span className={styles.metaBadge}>
+                    {renderProjectBadgeIcon(project.theme)}
+                    <span>
+                      {project.index} · {project.category}
                     </span>
+                  </span>
+                  <span className={styles.metaMuted}>{project.date}</span>
+                </div>
+
+                <h3 className={styles.projectTitle}>
+                  {renderScientificNames(project.title)}
+                </h3>
+                <p className={styles.projectSubtitle}>
+                  {renderScientificNames(project.subtitle)}
+                </p>
+                <p className={styles.prose}>
+                  {renderScientificNames(project.summary)}
+                </p>
+
+                <p className={styles.thesisBox}>
+                  {renderScientificNames(project.thesis)}
+                </p>
+
+                <div className={styles.metricsRow}>
+                  {project.metrics.map((metric) => (
+                    <div key={metric.label} className={styles.metricCell}>
+                      <span className={styles.metricLabel}>{metric.label}</span>
+                      <span className={styles.metricValue}>{metric.value}</span>
+                    </div>
                   ))}
                 </div>
-                {project.links && project.links.length > 0 && (
-                  <div className={styles.linkGroup}>
-                    {project.links.map((item) => (
-                      <a
-                        key={item.href}
-                        href={safeHref(item.href)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.limeLink}
-                      >
-                        {item.label} ↗
-                      </a>
+
+                <div className={styles.projectFooter}>
+                  <div className={styles.tagList}>
+                    {project.tags.map((tag) => (
+                      <span key={tag} className={styles.tagChip}>
+                        {renderScientificNames(tag)}
+                      </span>
                     ))}
                   </div>
-                )}
+                  {project.links && project.links.length > 0 && (
+                    <div className={styles.linkGroup}>
+                      {project.links.map((item) => (
+                        <a
+                          key={item.href}
+                          href={safeHref(item.href)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.limeLink}
+                        >
+                          {item.label} ↗
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </article>
           ))}
@@ -227,9 +268,13 @@ export function Sections() {
                 <span className={styles.metaBadge}>{item.badge}</span>
               </div>
               <div className={styles.achievementBody}>
-                <h3 className={styles.achievementTitle}>{item.title}</h3>
+                <h3 className={styles.achievementTitle}>
+                  {renderScientificNames(item.title)}
+                </h3>
                 <p className={styles.achievementOrg}>{item.organization}</p>
-                <p className={styles.prose}>{item.description}</p>
+                <p className={styles.prose}>
+                  {renderScientificNames(item.description)}
+                </p>
                 {item.links && item.links.length > 0 && (
                   <div className={styles.achievementLinks}>
                     {item.links.map((link) => (
@@ -331,6 +376,14 @@ export function Sections() {
         <div className={styles.footerLinks}>
           <a href="#home" className={styles.footerLink}>
             ↑ Back to top
+          </a>
+          <a
+            href={safeHref(CRAFTLINE_URL)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.footerLink}
+          >
+            Craftline Studio ↗
           </a>
           <a
             href="https://instagram.com/5g15isaac"

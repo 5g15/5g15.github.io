@@ -1,4 +1,5 @@
 import { useEffect, useState, type Ref } from "react";
+import { CRAFTLINE_URL } from "../data/content";
 import { safeHref } from "../lib/safeUrl";
 import styles from "./Nav.module.css";
 
@@ -12,6 +13,7 @@ const NAV_LINKS = [
   { label: "Projects", href: "#projects", external: false },
   { label: "Achievements", href: "#achievements", external: false },
   { label: "Essays", href: "#essays", external: false },
+  { label: "Craftline ↗", href: CRAFTLINE_URL, external: true },
   { label: "Instagram", href: "https://instagram.com/5g15isaac", external: true },
 ] as const;
 
@@ -108,6 +110,14 @@ export function Nav({ ref }: NavProps) {
               ))}
             </div>
             <div className={styles.drawerSocials}>
+              <a
+                href={safeHref(CRAFTLINE_URL)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.drawerSocialLink}
+              >
+                Craftline Studio ↗
+              </a>
               <a
                 href="https://instagram.com/5g15isaac"
                 target="_blank"

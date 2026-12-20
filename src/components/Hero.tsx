@@ -94,7 +94,8 @@ export function Hero() {
     }, heroRef);
 
     const fontsPromise = Promise.all([
-      document.fonts.load('italic 400 1em "Instrument Serif"'),
+      document.fonts.load('500 1em "Newsreader Variable"'),
+      document.fonts.load('italic 400 1em "Newsreader Variable"'),
       document.fonts.load('400 1em "Instrument Sans"'),
       document.fonts.load('500 1em "Instrument Sans"'),
     ]).catch((err) => {

@@ -53,14 +53,14 @@
   );
 
   /* Typography */
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-serif: "Newsreader Variable", "Newsreader", Georgia, serif;
   --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
 
   --display-serif-size: calc(184 * var(--u));
   --display-serif-tracking: -0.06em;
 
-  --display-sans-size: calc(170 * var(--u));
-  --display-sans-tracking: -0.06em;
+  --display-sans-size: calc(112 * var(--u));
+  --display-sans-tracking: -0.05em;
 
   --body-size: calc(20 * var(--u));
   --body-leading: calc(22 * var(--u));
@@ -87,7 +87,7 @@
   --wordmark-height: calc(30 * var(--u));
 
   --headline-top: calc(114.5 * var(--u));
-  --headline-gap: calc(8 * var(--u));
+  --headline-gap: calc(20 * var(--u));
   --top-group-gap: calc(28 * var(--u));
 
   --lead-width: calc(319 * var(--u));
@@ -135,7 +135,7 @@
     );
 
     --display-serif-size: calc(79.3 * var(--u));
-    --display-sans-size: calc(73.2 * var(--u));
+    --display-sans-size: calc(49 * var(--u));
 
     --body-size: calc(16 * var(--u));
     --body-leading: calc(20 * var(--u));

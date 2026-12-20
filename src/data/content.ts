@@ -14,10 +14,13 @@ export interface ExternalLink {
   href: string;
 }
 
+export type ProjectTheme = "botanical" | "science" | "studio" | "default";
+
 export interface ProjectItem {
   id: string;
   index: string;
   category: string;
+  theme: ProjectTheme;
   date: string;
   title: string;
   subtitle: string;
@@ -67,7 +70,10 @@ export interface EssayItem {
   externalLink?: { label: string; href: string };
 }
 
+export const CRAFTLINE_URL = "https://craftlinestudio.pages.dev/";
+
 export const SOCIAL_LINKS = [
+  { label: "Craftline Studio", href: CRAFTLINE_URL },
   { label: "Instagram · @5g15isaac", href: "https://instagram.com/5g15isaac" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/isaac-chong-041755327" },
   { label: "GitHub · 5g15", href: "https://github.com/5g15" },
@@ -127,15 +133,19 @@ export const PROJECTS: ProjectItem[] = [
     id: "green-horizons",
     index: "01",
     category: "Civic Sustainability",
+    theme: "botanical",
     date: "2024 – 2026",
     title: "Green Horizons — Marsiling Food Waste & Composting Initiative",
     subtitle: "Student-led neighbourhood food waste diversion in Singapore",
     summary:
-      "Translated residential sustainability goals into permanent neighbourhood infrastructure — combining on-site HDB composting bin installations, hands-on resident workshops, and practical kitchen sorting pamphlets.",
+      "Translated residential sustainability goals into permanent neighbourhood infrastructure — combining on-site HDB composting bin installations, hands-on resident workshops, and practical kitchen sorting pamphlets. Awarded the Community Service Team Award (Environment) by Raffles Junior College.",
     thesis:
       "Household sustainability habits stick when behavioural friction disappears: placing accessible composting stations right inside community touchpoints closes the intention–action gap.",
     metrics: [
-      { label: "Civic Partners", value: "4 Grassroots Bodies" },
+      {
+        label: "Award · Raffles Junior College",
+        value: "Community Service Team Award (Environment)",
+      },
       { label: "Infrastructure", value: "Composting Stations" },
       { label: "Outreach", value: "Resident Workshops" },
     ],
@@ -144,6 +154,7 @@ export const PROJECTS: ProjectItem[] = [
       "Marsiling Community Club",
       "People's Association",
       "Marsiling Zone 3 RN Centre",
+      "4 Grassroots Partners",
     ],
     links: GREEN_HORIZONS_LINKS,
   },
@@ -151,6 +162,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "mucilage-water-filtration",
     index: "02",
     category: "Science Research",
+    theme: "science",
     date: "2024",
     title: "Peperomia pellucida & Okra Mucilage for Textile Dye Filtration",
     subtitle: "Comparing botanical mucilages for methylene blue removal in alkaline wastewater",
@@ -159,12 +171,12 @@ export const PROJECTS: ProjectItem[] = [
     thesis:
       "Although okra mucilage showed higher dye uptake in most tests, tea-bag-encapsulated Peperomia pellucida demonstrates a practical, low-cost, and biodegradable approach to treating textile wastewater in rural communities.",
     metrics: [
-      { label: "Recognition", value: "SYSF Distinction" },
+      { label: "Recognition", value: "YSC Distinction" },
       { label: "Optimal Condition", value: "pH 10 Wastewater" },
       { label: "Target Dye", value: "Methylene Blue" },
     ],
     tags: [
-      "Singapore Youth Science Fair",
+      "Youth Science Conference",
       "Peperomia pellucida",
       "Okra Mucilage",
       "Textile Wastewater",
@@ -172,23 +184,24 @@ export const PROJECTS: ProjectItem[] = [
     links: FILTRATION_SLIDES_LINKS,
   },
   {
-    id: "bearish-on-hype",
+    id: "craftline-web-studio",
     index: "03",
-    category: "Markets & Applied AI",
-    date: "Ongoing",
-    title: "@BearishOnHype — Market Structure & AI Research Notes",
-    subtitle: "Independent financial essays and structural macro commentary",
+    category: "Web Studio",
+    theme: "studio",
+    date: "Live Venture",
+    title: "Craftline Web Studio — Local Singapore SME Web Engineering",
+    subtitle: "Zero-risk, spec-first websites for Singapore cafes, bakeries & neighbourhood studios",
     summary:
-      "Ongoing analytical writing examining equity pricing power, AI infrastructure capex cycles, labor task repricing, and small open-economy monetary transmission through an H3 Economics lens.",
+      "Founded an independent Singapore web studio rebuilding outdated Wix, Carrd, and social-only presences for local heartland businesses. Every prospect receives a working mobile-first live preview before paying a dollar—engineered with React, Vite, interactive 3D showcases, Google Sheets self-editable menus, LocalBusiness JSON-LD SEO, and S$0/month Cloudflare Pages hosting.",
     thesis:
-      "Technology shifts cost curves, never the laws of discounted cash flow: separating durable structural moats from temporary narrative scarcity.",
+      "Preview first, own it outright, pay zero monthly retainers: making agency-grade web engineering accessible to Singapore's neighbourhood founders.",
     metrics: [
-      { label: "Lens", value: "Game Theory & IO" },
-      { label: "Coverage", value: "Markets & AI" },
-      { label: "Channel", value: "@BearishOnHype" },
+      { label: "Model", value: "Spec-First · S$199–S$349" },
+      { label: "Hosting", value: "S$0/mo Cloudflare Pages" },
+      { label: "Stack", value: "React, Vite, WebGL & 3D" },
     ],
-    tags: ["Industrial Organization", "Applied AI", "Macroeconomics"],
-    links: [{ label: "Follow on X", href: "https://x.com/BearishOnHype" }],
+    tags: ["Web Engineering", "Local SEO", "Cloudflare Pages", "Singapore SMEs"],
+    links: [{ label: "Visit Craftline", href: CRAFTLINE_URL }],
   },
 ];
 
@@ -200,7 +213,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     title: "Four-Institution Grassroots Deployment — Green Horizons",
     organization: "Marsiling Constituency Office · People's Association",
     description:
-      "Coordinated formal site approvals, ongoing bin maintenance workflows, and community composting workshops across Marsiling Constituency Office, Marsiling Community Club, People's Association, and Marsiling Zone 3 RN Centre.",
+      "Coordinated formal site approvals, ongoing bin maintenance workflows, and community composting workshops across Marsiling Constituency Office, Marsiling Community Club, People's Association, and Marsiling Zone 3 RN Centre. Awarded the Community Service Team Award (Environment) by Raffles Junior College.",
     links: GREEN_HORIZONS_LINKS,
   },
   {
@@ -213,10 +226,10 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       "Pursuing extended university-level economic inquiry in game theory, industrial organization, market failure remedies, and macroeconomic policy alongside H2 Physics, Chemistry, Mathematics, and Economics.",
   },
   {
-    id: "sysf-distinction",
+    id: "ysc-distinction",
     year: "2024",
     badge: "Distinction",
-    title: "Certificate of Distinction — Singapore Youth Science Fair (SYSF)",
+    title: "Certificate of Distinction — Youth Science Conference (YSC)",
     organization: "Science Centre Singapore · Environmental Research",
     description:
       "Recognized for experimental rigor and real-world sustainability impact in benchmarking Peperomia pellucida against okra mucilage for methylene blue textile dye filtration at pH 10 — including a low-cost tea-bag filter format tailored for rural wastewater treatment.",
@@ -248,7 +261,7 @@ export const ESSAYS: EssayItem[] = [
     badge: "H3 Economics",
     date: "Nov 2026",
     readTime: "7 min read",
-    venue: "H3 Economics · @BearishOnHype",
+    venue: "H3 Economics · Independent Research",
     title: "Game Theory, Industrial Organization & Oligopolistic Pricing Power",
     subtitle:
       "Strategic equilibrium, entry deterrence, and why contestability matters more than headline market-share concentration.",
@@ -289,10 +302,10 @@ export const ESSAYS: EssayItem[] = [
     id: "ai-markets-labor",
     index: "02",
     category: "AI & Labor",
-    badge: "@BearishOnHype",
+    badge: "Markets & AI",
     date: "Oct 2026",
     readTime: "6 min read",
-    venue: "Macro & Markets · @BearishOnHype",
+    venue: "Macro & Markets · Independent Research",
     title: "AI's Structural Impact on Financial Markets, Margins & Knowledge Labor",
     subtitle:
       "Separating real productivity compounding from capex-driven narrative inflation.",
@@ -319,13 +332,9 @@ export const ESSAYS: EssayItem[] = [
           "Every technological wave attracts speculative capital that conflates gross revenue growth with durable return on invested capital. Evaluating AI-exposed equities through disciplined unit economics — inference gross margins, net retention after pilot budgets expire, and free-cash-flow conversion — cuts cleanly through hype cycles.",
         ],
         pullQuote:
-          "Bearish on hype, constructive on compounding fundamentals: technology changes cost curves, never the laws of discounted cash flow.",
+          "Skeptical of hype, constructive on compounding fundamentals: technology changes cost curves, never the laws of discounted cash flow.",
       },
     ],
-    externalLink: {
-      label: "Follow notes on @BearishOnHype",
-      href: "https://x.com/BearishOnHype",
-    },
   },
   {
     id: "sg-sneer-macro",

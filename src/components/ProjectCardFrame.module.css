@@ -1,0 +1,204 @@
+.frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.cornerGlow {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  transition: opacity 250ms ease;
+}
+
+.frame[data-theme="botanical"] .cornerGlow {
+  background:
+    radial-gradient(280px circle at 100% 0%, rgba(167, 243, 208, 0.14), transparent 70%),
+    radial-gradient(240px circle at 0% 100%, rgba(217, 249, 77, 0.08), transparent 70%);
+}
+
+.frame[data-theme="science"] .cornerGlow {
+  background:
+    radial-gradient(280px circle at 100% 0%, rgba(186, 230, 253, 0.14), transparent 70%),
+    radial-gradient(220px circle at 0% 0%, rgba(186, 230, 253, 0.08), transparent 68%);
+}
+
+.frame[data-theme="studio"] .cornerGlow {
+  background:
+    radial-gradient(280px circle at 100% 0%, rgba(243, 236, 225, 0.13), transparent 70%),
+    radial-gradient(240px circle at 0% 100%, rgba(217, 249, 77, 0.09), transparent 70%);
+}
+
+.frame[data-theme="default"] .cornerGlow {
+  background: radial-gradient(260px circle at 100% 0%, rgba(255, 255, 255, 0.09), transparent 70%);
+}
+
+.svgLayer {
+  position: absolute;
+  transition: opacity 250ms ease;
+}
+
+/* 1. Botanical (Green Horizons) */
+.botanicalTopRight {
+  top: 0;
+  right: 0;
+  width: clamp(128px, 18vw, 180px);
+  height: auto;
+  opacity: 0.26;
+}
+
+.botanicalBottomLeft {
+  bottom: 0;
+  left: 0;
+  width: clamp(118px, 16vw, 165px);
+  height: auto;
+  opacity: 0.24;
+}
+
+/* 2. Science Research (Mucilage Filtration) */
+.scienceTopRight {
+  top: 0;
+  right: 0;
+  width: clamp(148px, 20vw, 210px);
+  height: auto;
+  opacity: 0.16;
+}
+
+.scienceTopLeft {
+  top: 18px;
+  left: 6px;
+  width: 24px;
+  height: auto;
+  opacity: 0.24;
+}
+
+.scienceBottomRight {
+  bottom: 14px;
+  right: 14px;
+  width: 24px;
+  height: 24px;
+  opacity: 0.28;
+}
+
+/* 3. Studio (Craftline Web Studio) */
+.studioWatermark {
+  top: 18px;
+  right: 22px;
+  width: clamp(72px, 8vw, 96px);
+  height: auto;
+  opacity: 0.14;
+}
+
+.studioRuler {
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(62%, 240px);
+  height: 10px;
+  opacity: 0.2;
+}
+
+/* Crisp 14px L-shaped drafting crop marks */
+.cropMark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  opacity: 0.32;
+  transition: opacity 250ms ease, border-color 250ms ease;
+}
+
+.frame[data-theme="studio"] .cropMark {
+  border-color: rgba(217, 249, 77, 0.72);
+}
+
+.frame[data-theme="default"] .cropMark {
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+.cropTL {
+  top: 10px;
+  left: 10px;
+  border-top: 1.25px solid;
+  border-left: 1.25px solid;
+}
+
+.cropTR {
+  top: 10px;
+  right: 10px;
+  border-top: 1.25px solid;
+  border-right: 1.25px solid;
+}
+
+.cropBL {
+  bottom: 10px;
+  left: 10px;
+  border-bottom: 1.25px solid;
+  border-left: 1.25px solid;
+}
+
+.cropBR {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 1.25px solid;
+  border-right: 1.25px solid;
+}
+
+/* Hover brightening triggered by parent project card hover */
+:global([data-project-card]):hover .cornerGlow {
+  opacity: 0.9;
+}
+
+:global([data-project-card]):hover .botanicalTopRight,
+:global([data-project-card]):hover .botanicalBottomLeft {
+  opacity: 0.34;
+}
+
+:global([data-project-card]):hover .scienceTopRight {
+  opacity: 0.24;
+}
+
+:global([data-project-card]):hover .scienceTopLeft,
+:global([data-project-card]):hover .scienceBottomRight {
+  opacity: 0.34;
+}
+
+:global([data-project-card]):hover .studioWatermark {
+  opacity: 0.22;
+}
+
+:global([data-project-card]):hover .studioRuler {
+  opacity: 0.3;
+}
+
+:global([data-project-card]):hover .cropMark {
+  opacity: 0.56;
+}
+
+@media (max-width: 640px) {
+  .scienceTopLeft {
+    opacity: 0.18;
+  }
+
+  .botanicalTopRight,
+  .botanicalBottomLeft {
+    opacity: 0.2;
+  }
+
+  .studioWatermark {
+    top: 14px;
+    right: 14px;
+    width: 64px;
+    opacity: 0.12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cornerGlow,
+  .svgLayer,
+  .cropMark {
+    transition: none;
+  }
+}

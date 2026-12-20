@@ -84,8 +84,10 @@
 
 .titleSerif {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
 }
 
 .glass {
@@ -210,6 +212,7 @@
 .metaBadge {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   padding: 6px 14px;
   border-radius: var(--pill-radius);
   background: var(--glass-fill-strong);
@@ -230,11 +233,11 @@
 
 .cardHeading {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
   font-size: clamp(28px, 2.5vw, 36px);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
   color: var(--white);
 }
 
@@ -297,20 +300,88 @@
   padding: clamp(24px, 2.8vw, 36px);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.projectCard::before {
+  opacity: 0.45;
+  transition: opacity 250ms ease;
+}
+
+.projectCard:hover::before {
+  opacity: 0.72;
+}
+
+.projectCard[data-theme="botanical"] {
+  border-color: rgba(167, 243, 208, 0.36);
+  --glass-edge: rgba(167, 243, 208, 0.55);
+  --glass-edge-soft: rgba(167, 243, 208, 0.14);
+}
+
+.projectCard[data-theme="botanical"]:hover {
+  border-color: rgba(167, 243, 208, 0.58);
+  box-shadow: inset 0 0 0 1px rgba(167, 243, 208, 0.14);
+}
+
+.projectCard[data-theme="science"] {
+  border-color: rgba(186, 230, 253, 0.38);
+  --glass-edge: rgba(186, 230, 253, 0.58);
+  --glass-edge-soft: rgba(186, 230, 253, 0.14);
+}
+
+.projectCard[data-theme="science"]:hover {
+  border-color: rgba(186, 230, 253, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(186, 230, 253, 0.14);
+}
+
+.projectCard[data-theme="studio"] {
+  border-color: rgba(217, 249, 77, 0.34);
+  --glass-edge: rgba(217, 249, 77, 0.52);
+  --glass-edge-soft: rgba(243, 236, 225, 0.16);
+}
+
+.projectCard[data-theme="studio"]:hover {
+  border-color: rgba(217, 249, 77, 0.56);
+  box-shadow: inset 0 0 0 1px rgba(243, 236, 225, 0.16);
+}
+
+.projectCard[data-theme="default"] {
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.projectCard[data-theme="default"]:hover {
+  border-color: rgba(255, 255, 255, 0.44);
+}
+
+.projectCardContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
   gap: 16px;
+  flex: 1;
 }
 
 .projectCard:first-child {
   grid-column: 1 / -1;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .projectCard,
+  .projectCard::before {
+    transition: none;
+  }
+}
+
 .projectTitle {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
   font-size: clamp(28px, 2.8vw, 42px);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
   color: var(--white);
 }
 
@@ -486,11 +557,11 @@
 
 .achievementTitle {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
   font-size: clamp(26px, 2.3vw, 34px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
   color: var(--white);
 }
 
@@ -552,11 +623,11 @@
 
 .essayTitle {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
   font-size: clamp(24px, 2.1vw, 32px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
   color: var(--white);
 }
 
@@ -691,11 +762,11 @@
 
 .modalTitle {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
   font-size: clamp(32px, 3.5vw, 48px);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
   color: var(--white);
 }
 
