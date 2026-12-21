@@ -783,6 +783,131 @@
   transform: scale(1.03);
 }
 
+/* 5. Contact */
+.contactCard {
+  background: rgba(10, 26, 56, 0.34);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  padding: clamp(32px, 5vw, 56px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contactTitle {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(36px, 4.2vw, 60px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--white);
+  margin-top: 16px;
+}
+
+.contactSubtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.55;
+  color: rgba(226, 240, 255, 0.85);
+  max-width: 520px;
+  margin: 12px auto 28px;
+}
+
+.contactButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.contactBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  white-space: nowrap;
+  transition:
+    transform 220ms var(--hover-ease),
+    box-shadow 220ms var(--hover-ease),
+    background-color 220ms var(--hover-ease);
+}
+
+.contactBtn:focus-visible {
+  outline: 2px solid #d9f94d;
+  outline-offset: 3px;
+}
+
+.contactHandle {
+  opacity: 0.88;
+  font-weight: 400;
+}
+
+.instagramBtn {
+  background: linear-gradient(
+    135deg,
+    #f58529 0%,
+    #dd2a7b 50%,
+    #8134af 78%,
+    #515bd4 100%
+  );
+  box-shadow: 0 10px 26px rgba(221, 42, 123, 0.35);
+}
+
+.instagramBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(221, 42, 123, 0.48);
+}
+
+.linkedinBtn {
+  background: #0a66c2;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 26px rgba(10, 102, 194, 0.38);
+}
+
+.linkedinBtn:hover {
+  background: #004182;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(10, 102, 194, 0.52);
+}
+
+.contactEmailLine {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(226, 240, 255, 0.78);
+  margin-top: 22px;
+}
+
+@media (max-width: 519px) {
+  .contactBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactBtn {
+    transition: box-shadow 220ms ease, background-color 220ms ease;
+  }
+
+  .instagramBtn:hover,
+  .linkedinBtn:hover {
+    transform: none;
+  }
+}
+
 /* Footer */
 .pageFooter {
   max-width: 1384px;

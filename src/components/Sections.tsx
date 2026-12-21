@@ -621,6 +621,79 @@ export function Sections() {
         </div>
       </section>
 
+      {/* 5. Contact */}
+      <section
+        id="contact"
+        className={styles.section}
+        aria-labelledby="contact-heading"
+      >
+        <div className={styles.contactCard} data-reveal>
+          <span className={styles.metaBadge}>Contact</span>
+          <h2 id="contact-heading" className={styles.contactTitle}>
+            Let&apos;s connect.
+          </h2>
+          <p className={styles.contactSubtitle}>
+            Open to conversations on economics, finance, applied AI, and web
+            projects. Reach me on Instagram or LinkedIn anytime.
+          </p>
+
+          <div className={styles.contactButtons}>
+            <a
+              href="https://instagram.com/5g15isaac"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles.contactBtn} ${styles.instagramBtn}`}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              <span>Follow on Instagram</span>
+              <span className={styles.contactHandle}>(@5g15isaac)</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/isaac-chong-041755327"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles.contactBtn} ${styles.linkedinBtn}`}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>Connect on LinkedIn</span>
+            </a>
+          </div>
+
+          <p className={styles.contactEmailLine}>
+            Or email me directly at{" "}
+            <a
+              href="mailto:isaacchong5g15@gmail.com"
+              className={styles.inlineLink}
+            >
+              isaacchong5g15@gmail.com
+            </a>
+          </p>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className={styles.pageFooter}>
         <div className={styles.footerBrand}>
