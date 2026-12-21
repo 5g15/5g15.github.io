@@ -228,11 +228,20 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   {
     id: "nsg-fencing-judo",
     year: "2025 – 2026",
-    badge: "Sports & Leadership",
-    title: "A Division NSG Fencing Championships (2nd Place, Team) & Colours Award",
+    badge: "Sports",
+    title: "A Division NSG Fencing Championships (2nd Place, Team)",
     organization: "Raffles Institution Fencing · National School Games",
     description:
-      "Raffles Institution Fencing team member; also placed 5th at the 2023 B Division NSG Judo Championships.",
+      "Represented Raffles Institution Fencing to a 2nd-place team finish at the A Division National School Games; also placed 5th at the 2023 B Division NSG Judo Championships.",
+  },
+  {
+    id: "ri-colours-award-fencing",
+    year: "2025 – 2026",
+    badge: "Colours Award",
+    title: "Raffles Institution Colours Award (Fencing)",
+    organization: "Raffles Institution · Sporting Excellence & Leadership",
+    description:
+      "Awarded the Raffles Institution Colours Award in recognition of varsity representation, dedication, and competitive achievement in Fencing.",
   },
   {
     id: "green-horizons-partnership",
@@ -254,13 +263,22 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       "Raffles Institution; pursuing H3 Economics alongside PCME.",
   },
   {
-    id: "ysc-and-history-prize",
-    year: "2023 – 2024",
-    badge: "Research & History",
-    title: "29th Youth Science Conference Distinction & Soo Tat Kun History Prize",
-    organization: "Science Centre Singapore · Raffles Institution",
+    id: "ysc-distinction",
+    year: "2024",
+    badge: "Science Research",
+    title: "Certificate of Distinction — 29th Youth Science Conference (YSC)",
+    organization: "Science Centre Singapore · Environmental Research",
     description:
-      "SYSF Certificate of Distinction for natural mucilage water filtration, and First in Cohort for History (Year 3, Raffles Institution).",
+      "Awarded Certificate of Distinction for experimental research evaluating Peperomia pellucida and okra mucilage for methylene blue textile dye filtration at pH 10.",
     links: FILTRATION_SLIDES_LINKS,
+  },
+  {
+    id: "soo-tat-kun-history-prize",
+    year: "2023",
+    badge: "First in Cohort",
+    title: "Soo Tat Kun History Prize",
+    organization: "Raffles Institution · Year 3 Academic Award",
+    description:
+      "Awarded First in Cohort for History (Year 3, Raffles Institution) for historical analysis, primary source evaluation, and structured argumentation.",
   },
 ];
