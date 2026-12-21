@@ -190,6 +190,21 @@ function renderProjectMedia(media: ProjectMedia) {
   );
 }
 
+const CONTACT_EMAIL = "isaacchong5g15@gmail.com";
+
+function formatSingaporeTime(date: Date): string {
+  try {
+    return new Intl.DateTimeFormat("en-SG", {
+      timeZone: "Asia/Singapore",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(date);
+  } catch {
+    return "";
+  }
+}
+
 export function Sections() {
   const [activeFilter, setActiveFilter] = useState<EssayFilter>("All");
   const [selectedEssay, setSelectedEssay] = useState<EssayItem | null>(() => {
@@ -199,8 +214,48 @@ export function Sections() {
     return ESSAYS.find((e) => e.id === match[1]) ?? null;
   });
   const [readProgress, setReadProgress] = useState(0);
+  const [sgtTime, setSgtTime] = useState<string>(() =>
+    formatSingaporeTime(new Date()),
+  );
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const modalBackdropRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const updateClock = () => setSgtTime(formatSingaporeTime(new Date()));
+    updateClock();
+    const intervalId = window.setInterval(updateClock, 30_000);
+    return () => {
+      window.clearInterval(intervalId);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = CONTACT_EMAIL;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+    setCopiedEmail(true);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedEmail(false);
+      copyTimerRef.current = null;
+    }, 2000);
+  };
 
   const openEssay = (essay: EssayItem) => {
     setSelectedEssay(essay);
@@ -628,69 +683,105 @@ export function Sections() {
         aria-labelledby="contact-heading"
       >
         <div className={styles.contactCard} data-reveal>
-          <span className={styles.metaBadge}>Contact</span>
-          <h2 id="contact-heading" className={styles.contactTitle}>
-            Let&apos;s connect.
-          </h2>
-          <p className={styles.contactSubtitle}>
-            Open to conversations on economics, finance, applied AI, and web
-            projects. Reach me on Instagram or LinkedIn anytime.
-          </p>
+          {/* Layered atmospheric background */}
+          <div className={styles.contactAtmosphere} aria-hidden="true" />
+          <div className={styles.contactDotGrid} aria-hidden="true" />
+          <div className={styles.contactGrain} aria-hidden="true" />
+          <div className={styles.contactTopHairline} aria-hidden="true" />
+          <span className={styles.contactWatermark} aria-hidden="true">
+            i<span className={styles.contactWatermarkDot}>.</span>
+          </span>
 
-          <div className={styles.contactButtons}>
-            <a
-              href="https://instagram.com/5g15isaac"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles.contactBtn} ${styles.instagramBtn}`}
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-              <span>Follow on Instagram</span>
-              <span className={styles.contactHandle}>(@5g15isaac)</span>
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/isaac-chong-041755327"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles.contactBtn} ${styles.linkedinBtn}`}
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-              </svg>
-              <span>Connect on LinkedIn</span>
-            </a>
+          {/* Top-left live Singapore status stamp */}
+          <div className={styles.contactStatusStamp}>
+            <span className={styles.statusDot} aria-hidden="true" />
+            <span>
+              Singapore{sgtTime ? ` · ${sgtTime} SGT` : " · SGT"}
+            </span>
           </div>
 
-          <p className={styles.contactEmailLine}>
-            Or email me directly at{" "}
-            <a
-              href="mailto:isaacchong5g15@gmail.com"
-              className={styles.inlineLink}
-            >
-              isaacchong5g15@gmail.com
-            </a>
-          </p>
+          {/* Bottom-right coordinates stamp */}
+          <span className={styles.contactCoords} aria-hidden="true">
+            1.3521° N, 103.8198° E
+          </span>
+
+          <div className={styles.contactContent}>
+            <span className={styles.metaBadge}>Contact</span>
+            <h2 id="contact-heading" className={styles.contactTitle}>
+              Let&apos;s connect.
+            </h2>
+            <p className={styles.contactSubtitle}>
+              Open to conversations on economics, finance, applied AI, and web
+              projects. Reach me on Instagram or LinkedIn anytime.
+            </p>
+
+            <div className={styles.contactButtons}>
+              <a
+                href="https://instagram.com/5g15isaac"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles.contactBtn} ${styles.instagramBtn}`}
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                <span>Follow on Instagram</span>
+                <span className={styles.contactHandle}>(@5g15isaac)</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/isaac-chong-041755327"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles.contactBtn} ${styles.linkedinBtn}`}
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+                <span>Connect on LinkedIn</span>
+              </a>
+            </div>
+
+            <p className={styles.contactEmailLine}>
+              <span>Or email me directly at </span>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className={styles.inlineLink}
+              >
+                {CONTACT_EMAIL}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className={
+                  copiedEmail
+                    ? `${styles.copyEmailBtn} ${styles.copyEmailBtnCopied}`
+                    : styles.copyEmailBtn
+                }
+                aria-label="Copy email address"
+              >
+                {copiedEmail ? "Copied ✓" : "Copy"}
+              </button>
+            </p>
+          </div>
         </div>
       </section>
 
