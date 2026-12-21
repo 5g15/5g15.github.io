@@ -6,6 +6,20 @@
   background: var(--bg-gradient);
 }
 
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 74, 138, 0) 42%,
+    rgba(29, 94, 168, 0.52) 74%,
+    rgba(22, 74, 138, 0.88) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
 .topGroup {
   display: contents;
 }
@@ -47,7 +61,6 @@
 .char {
   display: inline-block;
   white-space: pre;
-  opacity: 0;
   text-box: trim-both cap alphabetic;
 }
 
@@ -68,7 +81,6 @@
   right: var(--lead-right);
   width: var(--lead-width);
   z-index: 2;
-  opacity: 0;
 }
 
 .actionBlock {
@@ -84,7 +96,7 @@
 }
 
 .actionPara {
-  opacity: 0;
+  text-shadow: 0 1px 10px rgba(10, 28, 56, 0.35);
 }
 
 .cta {
@@ -102,7 +114,6 @@
   letter-spacing: var(--button-tracking);
   line-height: 1;
   white-space: nowrap;
-  opacity: 0;
   transition: transform var(--hover-duration) var(--hover-ease);
 }
 
@@ -119,7 +130,6 @@
   justify-content: space-between;
   align-items: center;
   z-index: 2;
-  opacity: 0;
 }
 
 .scrollCue {

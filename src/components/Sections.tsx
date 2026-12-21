@@ -11,6 +11,7 @@ import {
   type EssayBlock,
   type EssayFilter,
   type EssayItem,
+  type ProjectMedia,
   type ProjectTheme,
 } from "../data/content";
 import { safeHref } from "../lib/safeUrl";
@@ -148,11 +149,78 @@ function renderEssayBlock(block: EssayBlock, index: number): ReactNode {
   }
 }
 
+function renderProjectMedia(media: ProjectMedia) {
+  const aspectClass =
+    media.layout === "split"
+      ? styles.projectMediaSplitBox
+      : styles.projectMediaInlineBox;
+
+  const imgEl = (
+    <img
+      src={media.src}
+      alt={media.alt}
+      loading="lazy"
+      decoding="async"
+      className={styles.projectMediaImg}
+      onError={(e) => {
+        const figure = e.currentTarget.closest("figure");
+        if (figure) figure.style.display = "none";
+      }}
+    />
+  );
+
+  return (
+    <figure className={styles.projectMediaFigure}>
+      {media.href ? (
+        <a
+          href={safeHref(media.href)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.projectMediaBox} ${aspectClass} ${styles.projectMediaLink}`}
+        >
+          {imgEl}
+        </a>
+      ) : (
+        <div className={`${styles.projectMediaBox} ${aspectClass}`}>{imgEl}</div>
+      )}
+      <figcaption className={styles.projectMediaCaption}>
+        {media.caption}
+      </figcaption>
+    </figure>
+  );
+}
+
 export function Sections() {
   const [activeFilter, setActiveFilter] = useState<EssayFilter>("All");
-  const [selectedEssay, setSelectedEssay] = useState<EssayItem | null>(null);
+  const [selectedEssay, setSelectedEssay] = useState<EssayItem | null>(() => {
+    if (typeof window === "undefined") return null;
+    const match = window.location.hash.match(/^#essay\/(.+)$/);
+    if (!match) return null;
+    return ESSAYS.find((e) => e.id === match[1]) ?? null;
+  });
+  const [readProgress, setReadProgress] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const modalBackdropRef = useRef<HTMLDivElement>(null);
+
+  const openEssay = (essay: EssayItem) => {
+    setSelectedEssay(essay);
+    setReadProgress(0);
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", `#essay/${essay.id}`);
+    }
+  };
+
+  const closeEssay = () => {
+    setSelectedEssay(null);
+    setReadProgress(0);
+    if (typeof window !== "undefined" && window.location.hash.startsWith("#essay/")) {
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${window.location.search}`,
+      );
+    }
+  };
 
   const visibleEssays =
     activeFilter === "All"
@@ -186,27 +254,59 @@ export function Sections() {
   }, []);
 
   useEffect(() => {
+    const handleHashChange = () => {
+      const match = window.location.hash.match(/^#essay\/(.+)$/);
+      if (match) {
+        const found = ESSAYS.find((e) => e.id === match[1]) ?? null;
+        setSelectedEssay(found);
+        setReadProgress(0);
+      } else {
+        setSelectedEssay(null);
+        setReadProgress(0);
+      }
+    };
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  useEffect(() => {
     if (!selectedEssay) return;
 
     if (modalBackdropRef.current) {
       modalBackdropRef.current.scrollTop = 0;
     }
+    setReadProgress(0);
 
-    const previousOverflow = document.body.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setSelectedEssay(null);
+        closeEssay();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [selectedEssay]);
+
+  const handleModalScroll = () => {
+    const el = modalBackdropRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollHeight - el.clientHeight;
+    if (maxScroll <= 0) {
+      setReadProgress(0);
+      return;
+    }
+    const pct = Math.min(100, Math.max(0, (el.scrollTop / maxScroll) * 100));
+    setReadProgress(pct);
+  };
 
   return (
     <div ref={containerRef} className={styles.sectionsShell}>
@@ -306,28 +406,66 @@ export function Sections() {
                   <span className={styles.metaMuted}>{project.date}</span>
                 </div>
 
-                <h3 className={styles.projectTitle}>
-                  {renderScientificNames(project.title)}
-                </h3>
-                <p className={styles.projectSubtitle}>
-                  {renderScientificNames(project.subtitle)}
-                </p>
-                <p className={styles.prose}>
-                  {renderScientificNames(project.summary)}
-                </p>
-
-                <p className={styles.thesisBox}>
-                  {renderScientificNames(project.thesis)}
-                </p>
-
-                <div className={styles.metricsRow}>
-                  {project.metrics.map((metric) => (
-                    <div key={metric.label} className={styles.metricCell}>
-                      <span className={styles.metricLabel}>{metric.label}</span>
-                      <span className={styles.metricValue}>{metric.value}</span>
+                {project.media?.layout === "split" ? (
+                  <div className={styles.projectSplitGrid}>
+                    <div className={styles.projectSplitMain}>
+                      <h3 className={styles.projectTitle}>
+                        {renderScientificNames(project.title)}
+                      </h3>
+                      <p className={styles.projectSubtitle}>
+                        {renderScientificNames(project.subtitle)}
+                      </p>
+                      <p className={styles.prose}>
+                        {renderScientificNames(project.summary)}
+                      </p>
+                      <p className={styles.thesisBox}>
+                        {renderScientificNames(project.thesis)}
+                      </p>
+                      <div className={styles.metricsRow}>
+                        {project.metrics.map((metric) => (
+                          <div key={metric.label} className={styles.metricCell}>
+                            <span className={styles.metricLabel}>
+                              {metric.label}
+                            </span>
+                            <span className={styles.metricValue}>
+                              {metric.value}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  ))}
-                </div>
+                    {renderProjectMedia(project.media)}
+                  </div>
+                ) : (
+                  <>
+                    <h3 className={styles.projectTitle}>
+                      {renderScientificNames(project.title)}
+                    </h3>
+                    <p className={styles.projectSubtitle}>
+                      {renderScientificNames(project.subtitle)}
+                    </p>
+                    {project.media?.layout === "inline" &&
+                      renderProjectMedia(project.media)}
+                    <p className={styles.prose}>
+                      {renderScientificNames(project.summary)}
+                    </p>
+                    <p className={styles.thesisBox}>
+                      {renderScientificNames(project.thesis)}
+                    </p>
+                    <div className={styles.metricsRow}>
+                      {project.metrics.map((metric) => (
+                        <div key={metric.label} className={styles.metricCell}>
+                          <span className={styles.metricLabel}>
+                            {metric.label}
+                          </span>
+                          <span className={styles.metricValue}>
+                            {metric.value}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
 
                 <div className={styles.projectFooter}>
                   <div className={styles.tagList}>
@@ -381,8 +519,8 @@ export function Sections() {
               data-reveal
             >
               <div className={styles.achievementMeta}>
+                <span className={styles.achievementBadge}>{item.badge}</span>
                 <span className={styles.achievementYear}>{item.year}</span>
-                <span className={styles.metaBadge}>{item.badge}</span>
               </div>
               <div className={styles.achievementBody}>
                 <h3 className={styles.achievementTitle}>
@@ -473,7 +611,7 @@ export function Sections() {
                 <button
                   type="button"
                   className={styles.readButton}
-                  onClick={() => setSelectedEssay(essay)}
+                  onClick={() => openEssay(essay)}
                 >
                   Read essay
                 </button>
@@ -485,12 +623,23 @@ export function Sections() {
 
       {/* Footer */}
       <footer className={styles.pageFooter}>
-        <a href="#home" className={styles.footerWordmark}>
-          isaac.
-        </a>
+        <div className={styles.footerBrand}>
+          <a href="#home" className={styles.footerWordmark}>
+            isaac.
+          </a>
+          <span className={styles.footerCopyright}>
+            © 2026 Isaac Chong · Singapore
+          </span>
+        </div>
         <div className={styles.footerLinks}>
           <a href="#home" className={styles.footerLink}>
             ↑ Back to top
+          </a>
+          <a
+            href="mailto:isaacchong5g15@gmail.com"
+            className={styles.footerLink}
+          >
+            isaacchong5g15@gmail.com
           </a>
           <a
             href={safeHref(CRAFTLINE_URL)}
@@ -531,14 +680,22 @@ export function Sections() {
       {selectedEssay && (
         <div
           ref={modalBackdropRef}
+          onScroll={handleModalScroll}
           className={styles.modalBackdrop}
           role="dialog"
           aria-modal="true"
           aria-labelledby="essay-modal-title"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedEssay(null);
+            if (e.target === e.currentTarget) closeEssay();
           }}
         >
+          <div className={styles.readingProgressTrack} aria-hidden="true">
+            <div
+              className={styles.readingProgressFill}
+              style={{ width: `${readProgress}%` }}
+            />
+          </div>
+
           <article className={`${styles.glass} ${styles.modalPanel}`}>
             <div className={styles.modalHeader}>
               <div className={styles.modalMeta}>
@@ -550,7 +707,7 @@ export function Sections() {
               <button
                 type="button"
                 className={`${styles.glass} ${styles.closeButton}`}
-                onClick={() => setSelectedEssay(null)}
+                onClick={closeEssay}
                 aria-label="Close essay reader"
               >
                 Close ×

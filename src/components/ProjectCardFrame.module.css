@@ -83,13 +83,13 @@
   opacity: 0.28;
 }
 
-/* 3. Studio (Craftline Web Studio) */
+/* 3. Studio (Craftline Web Studio) — tucked cleanly below the Live Venture header row */
 .studioWatermark {
-  top: 18px;
-  right: 22px;
-  width: clamp(72px, 8vw, 96px);
+  top: 62px;
+  right: 18px;
+  width: clamp(64px, 6.8vw, 82px);
   height: auto;
-  opacity: 0.14;
+  opacity: 0.13;
 }
 
 .studioRuler {
@@ -188,9 +188,9 @@
   }
 
   .studioWatermark {
-    top: 14px;
+    top: 58px;
     right: 14px;
-    width: 64px;
+    width: 58px;
     opacity: 0.12;
   }
 }

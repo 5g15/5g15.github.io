@@ -16,6 +16,14 @@ export interface ExternalLink {
 
 export type ProjectTheme = "botanical" | "science" | "studio" | "default";
 
+export interface ProjectMedia {
+  src: string;
+  alt: string;
+  caption: string;
+  layout: "split" | "inline";
+  href?: string;
+}
+
 export interface ProjectItem {
   id: string;
   index: string;
@@ -29,6 +37,7 @@ export interface ProjectItem {
   metrics: ProjectMetric[];
   tags: string[];
   links?: ExternalLink[];
+  media?: ProjectMedia;
 }
 
 export interface AchievementItem {
@@ -70,7 +79,7 @@ export const GREEN_HORIZONS_LINKS: ExternalLink[] = [
 export const FILTRATION_SLIDES_LINKS: ExternalLink[] = [
   {
     label: "Presentation Slides",
-    href: "https://docs.google.com/presentation/d/1llqvFKYQeAU7JkOkEzZa9NAapjU95IvJ/edit?usp=drivesdk&ouid=102925506142402244323&rtpof=true&sd=true",
+    href: "https://docs.google.com/presentation/d/1llqvFKYQeAU7JkOkEzZa9NAapjU95IvJ/preview",
   },
 ];
 
@@ -136,6 +145,12 @@ export const PROJECTS: ProjectItem[] = [
       "4 Grassroots Partners",
     ],
     links: GREEN_HORIZONS_LINKS,
+    media: {
+      src: "/images/green-horizons-workshop.jpg",
+      alt: "Hands-on household composting workshop led by Green Horizons with Marsiling residents in Singapore",
+      caption: "Marsiling Zone 3 RN Centre — resident composting workshop",
+      layout: "split",
+    },
   },
   {
     id: "mucilage-water-filtration",
@@ -181,46 +196,71 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ["Web Engineering", "Local SEO", "Cloudflare Pages", "Singapore SMEs"],
     links: [{ label: "Visit Craftline", href: CRAFTLINE_URL }],
+    media: {
+      src: "/images/craftline-studio-preview.jpg",
+      alt: "Craftline Web Studio live landing page hero featuring WebGL visual design for local Singapore SMEs",
+      caption: "Live site — craftlinestudio.pages.dev",
+      layout: "inline",
+      href: CRAFTLINE_URL,
+    },
   },
 ];
 
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
+    id: "maybank-macro-research",
+    year: "Upcoming",
+    badge: "Macro Research",
+    title: "Macro Research Intern, Maybank Investment Banking Group",
+    organization: "Maybank Investment Banking Group · Singapore",
+    description:
+      "Assisting with Singapore and ASEAN trade, policy changes, and macroeconomic data research.",
+  },
+  {
+    id: "sac-capital-equities",
+    year: "2024",
+    badge: "Equities Research",
+    title: "Equities Research Intern, SAC Capital",
+    organization: "SAC Capital · Singapore",
+    description:
+      "Shadowed equities analysts on SGX-listed companies, attended corporate earnings briefings, and completed 1-on-1 Bloomberg Terminal training basics.",
+  },
+  {
+    id: "nsg-fencing-judo",
+    year: "2025 – 2026",
+    badge: "Sports & Leadership",
+    title: "A Division NSG Fencing Championships (2nd Place, Team) & Colours Award",
+    organization: "Raffles Institution Fencing · National School Games",
+    description:
+      "Raffles Institution Fencing team member; also placed 5th at the 2023 B Division NSG Judo Championships.",
+  },
+  {
     id: "green-horizons-partnership",
     year: "2024 – 2026",
     badge: "Civic Leadership",
-    title: "Four-Institution Grassroots Deployment — Green Horizons",
-    organization: "Marsiling Constituency Office · People's Association",
+    title: "Community Service Team Award (Environment) — Green Horizons",
+    organization: "Marsiling Grassroots Organisations · People's Association",
     description:
-      "Coordinated formal site approvals, ongoing bin maintenance workflows, and community composting workshops across Marsiling Constituency Office, Marsiling Community Club, People's Association, and Marsiling Zone 3 RN Centre. Awarded the Community Service Team Award (Environment) by Raffles Junior College.",
+      "Led Marsiling Grassroots Organisations & People's Association household composting workshops and installations.",
     links: GREEN_HORIZONS_LINKS,
   },
   {
-    id: "h3-economics",
-    year: "Year 6",
+    id: "ri-academic-excellence",
+    year: "2025",
     badge: "Academic",
-    title: "H3 Economics Extension Track — Raffles Institution",
-    organization: "Raffles Institution · GCE A-Levels",
+    title: "Year 5 Promotional Examination Academic Excellence Award & H3 Economics",
+    organization: "Raffles Institution · GCE A-Levels (PCME)",
     description:
-      "Pursuing extended university-level economic inquiry in game theory, industrial organization, market failure remedies, and macroeconomic policy alongside H2 Physics, Chemistry, Mathematics, and Economics.",
+      "Raffles Institution; pursuing H3 Economics alongside PCME.",
   },
   {
-    id: "ysc-distinction",
-    year: "2024",
-    badge: "Distinction",
-    title: "Certificate of Distinction — Youth Science Conference (YSC)",
-    organization: "Science Centre Singapore · Environmental Research",
+    id: "ysc-and-history-prize",
+    year: "2023 – 2024",
+    badge: "Research & History",
+    title: "29th Youth Science Conference Distinction & Soo Tat Kun History Prize",
+    organization: "Science Centre Singapore · Raffles Institution",
     description:
-      "Recognized for experimental rigor and real-world sustainability impact in benchmarking Peperomia pellucida against okra mucilage for methylene blue textile dye filtration at pH 10 — including a low-cost tea-bag filter format tailored for rural wastewater treatment.",
+      "SYSF Certificate of Distinction for natural mucilage water filtration, and First in Cohort for History (Year 3, Raffles Institution).",
     links: FILTRATION_SLIDES_LINKS,
-  },
-  {
-    id: "top-in-history-2023",
-    year: "2023",
-    badge: "Top in Cohort",
-    title: "Top in History — Year 3, Raffles Institution",
-    organization: "Raffles Institution · Academic Award",
-    description:
-      "Awarded Top in History in Year 3 at Raffles Institution for achieving the highest cohort standing in historical analysis, primary source evaluation, and structured argumentation.",
   },
 ];

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#154C91" />
+  <text
+    x="26"
+    y="47"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="44"
+    font-style="italic"
+    font-weight="700"
+    fill="#FFFFFF"
+  >i</text>
+  <circle cx="43" cy="43" r="5" fill="#D9F94D" />
+</svg>

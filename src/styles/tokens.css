@@ -14,11 +14,11 @@
   --white-muted: rgba(255, 255, 255, 0.78);
   --white-subtle: rgba(255, 255, 255, 0.56);
   --hairline: rgba(255, 255, 255, 0.22);
-  --lime: #d0f24b;
+  --lime: #d9f94d;
   --ink: #17242b;
   --black: #000000;
   --glass-fill: rgba(255, 255, 255, 0.06);
-  --glass-fill-card: rgba(255, 255, 255, 0.09);
+  --glass-fill-card: rgba(10, 26, 56, 0.30);
   --glass-fill-strong: rgba(255, 255, 255, 0.15);
   --glass-edge: rgba(255, 255, 255, 0.75);
   --glass-edge-soft: rgba(255, 255, 255, 0.12);
@@ -26,30 +26,23 @@
 
   /* Section surface backdrop continuing smoothly from the hero sky horizon */
   --sections-bg:
-    radial-gradient(
-      ellipse 100% 34rem at 50% 0%,
-      var(--sky-0) 0%,
-      rgba(163, 202, 230, 0.65) 26%,
-      rgba(87, 153, 207, 0) 70%
-    ),
     linear-gradient(
       180deg,
-      var(--sky-3) 0%,
-      var(--sky-4) 24%,
-      var(--sky-5) 68%,
+      #164a8a 0%,
+      #1d5ea8 18%,
+      var(--sky-5) 56%,
       var(--sky-6) 100%
     );
 
   --card-radius: 28px;
 
-  /* Background gradient */
-  --bg-gradient: radial-gradient(
-    ellipse 100% 100% at 50% 100%,
-    var(--sky-0) 0%,
-    var(--sky-1) 27.5%,
-    var(--sky-2) 55%,
-    var(--sky-3) 77.5%,
-    var(--sky-4) 100%
+  /* Background gradient (deepened lower half for >=4.5:1 white text contrast) */
+  --bg-gradient: linear-gradient(
+    180deg,
+    var(--sky-3) 0%,
+    var(--sky-4) 36%,
+    #1d5ea8 72%,
+    #164a8a 100%
   );
 
   /* Typography */
@@ -125,13 +118,12 @@
   :root {
     --u: min(100vw / 415, 100svh / 760);
 
-    --bg-gradient: radial-gradient(
-      ellipse 263% 100% at 50% 100%,
-      var(--sky-0) 0%,
-      var(--sky-1) 15.9%,
-      var(--sky-2) 31.8%,
-      var(--sky-3) 58.4%,
-      var(--sky-4) 85%
+    --bg-gradient: linear-gradient(
+      180deg,
+      var(--sky-3) 0%,
+      var(--sky-4) 36%,
+      #1d5ea8 72%,
+      #164a8a 100%
     );
 
     --display-serif-size: calc(79.3 * var(--u));

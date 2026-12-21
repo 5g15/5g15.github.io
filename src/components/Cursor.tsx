@@ -35,6 +35,13 @@ export function Cursor() {
     let rafId = 0;
 
     const handleMouseMove = (e: MouseEvent) => {
+      // Hide disc when pointer sits on or past the viewport/scrollbar edge
+      const maxX = document.documentElement.clientWidth - 4;
+      const maxY = document.documentElement.clientHeight - 4;
+      if (e.clientX <= 2 || e.clientX >= maxX || e.clientY <= 2 || e.clientY >= maxY) {
+        disc.style.opacity = "0";
+        return;
+      }
       targetX = e.clientX;
       targetY = e.clientY;
       if (!initialized) {
@@ -44,6 +51,10 @@ export function Cursor() {
         disc.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
       }
       disc.style.opacity = "1";
+    };
+
+    const handleHide = () => {
+      disc.style.opacity = "0";
     };
 
     const handleMouseOut = (e: MouseEvent) => {
@@ -68,12 +79,16 @@ export function Cursor() {
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("mouseout", handleMouseOut);
+    window.addEventListener("blur", handleHide);
+    document.documentElement.addEventListener("mouseleave", handleHide);
     rafId = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseout", handleMouseOut);
+      window.removeEventListener("blur", handleHide);
+      document.documentElement.removeEventListener("mouseleave", handleHide);
     };
   }, [enabled]);
 
