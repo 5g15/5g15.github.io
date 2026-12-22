@@ -159,6 +159,8 @@ function renderProjectMedia(media: ProjectMedia) {
     <img
       src={media.src}
       alt={media.alt}
+      width={media.width}
+      height={media.height}
       loading="lazy"
       decoding="async"
       className={styles.projectMediaImg}

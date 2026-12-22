@@ -177,37 +177,12 @@
   opacity: 0.6;
 }
 
-.counter {
-  position: absolute;
-  right: var(--counter-right);
-  bottom: var(--counter-bottom);
-  display: block;
-  white-space: nowrap;
-  color: var(--white);
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: var(--display-sans-size);
-  letter-spacing: var(--display-sans-tracking);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  text-box: trim-both cap alphabetic;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.counterPercent {
-  font-size: 0.25em;
-  margin-left: 0.04em;
-  letter-spacing: 0;
-}
-
 @supports not (text-box: trim-both cap alphabetic) {
   .lineSerif {
     margin: -0.12em 0 -0.16em;
   }
 
-  .lineSans,
-  .counter {
+  .lineSans {
     margin: -0.14em 0;
   }
 
@@ -254,7 +229,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .counter {
-    display: none;
+  .cta {
+    transition: none;
+  }
+
+  .cta:hover {
+    transform: none;
   }
 }

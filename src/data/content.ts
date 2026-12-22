@@ -20,6 +20,8 @@ export interface ProjectMedia {
   src: string;
   alt: string;
   caption: string;
+  width: number;
+  height: number;
   layout: "split" | "inline";
   href?: string;
 }
@@ -146,9 +148,11 @@ export const PROJECTS: ProjectItem[] = [
     ],
     links: GREEN_HORIZONS_LINKS,
     media: {
-      src: "/images/green-horizons-workshop.jpg",
+      src: "/images/green-horizons-workshop.webp",
       alt: "Hands-on household composting workshop led by Green Horizons with Marsiling residents in Singapore",
       caption: "Marsiling Zone 3 RN Centre — resident composting workshop",
+      width: 900,
+      height: 484,
       layout: "split",
     },
   },
@@ -197,9 +201,11 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["Web Engineering", "Local SEO", "Cloudflare Pages", "Singapore SMEs"],
     links: [{ label: "Visit Craftline", href: CRAFTLINE_URL }],
     media: {
-      src: "/images/craftline-studio-preview.jpg",
+      src: "/images/craftline-studio-preview.webp",
       alt: "Craftline Web Studio live landing page hero featuring WebGL visual design for local Singapore SMEs",
       caption: "Live site — craftlinestudio.pages.dev",
+      width: 900,
+      height: 428,
       layout: "inline",
       href: CRAFTLINE_URL,
     },

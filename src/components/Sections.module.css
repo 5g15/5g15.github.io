@@ -463,7 +463,7 @@
 .projectMediaCaption {
   font-size: 12px;
   line-height: 1.4;
-  color: rgba(226, 240, 255, 0.72);
+  color: rgba(232, 243, 255, 0.82);
   margin-top: 8px;
 }
 
@@ -611,7 +611,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 36px;
+  min-height: 40px;
   padding: 0 16px;
   border-radius: var(--pill-radius);
   font-family: var(--font-sans);
@@ -923,7 +923,7 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 11.5px;
   letter-spacing: 0.02em;
-  color: rgba(226, 240, 255, 0.72);
+  color: rgba(232, 243, 255, 0.82);
 }
 
 @keyframes statusPulse {
@@ -1121,6 +1121,17 @@
     right: 10px;
     bottom: -24px;
   }
+
+  .copyEmailBtn {
+    min-height: 40px;
+    padding: 6px 14px;
+  }
+
+  .footerLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
 }
 
 @media (max-width: 519px) {
@@ -1140,7 +1151,12 @@
   }
 
   .instagramBtn:hover,
-  .linkedinBtn:hover {
+  .linkedinBtn:hover,
+  .socialPill:hover,
+  .limeLink:hover,
+  .compactPill:hover,
+  .filterPillActive:hover,
+  .readButton:hover {
     transform: none;
   }
 }
@@ -1265,7 +1281,7 @@
 }
 
 .closeButton {
-  height: 38px;
+  min-height: 40px;
   padding: 0 18px;
   border-radius: var(--pill-radius);
   font-size: 13px;
