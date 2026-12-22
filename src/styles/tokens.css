@@ -98,9 +98,6 @@
   --arrow-size: calc(18 * var(--u));
   --scroll-gap: calc(12 * var(--u));
 
-  --counter-right: calc(40 * var(--u));
-  --counter-bottom: calc(38 * var(--u));
-
   --cursor-size: calc(40 * var(--u));
 
   /* Blur & Borders (CSS px) */
@@ -142,8 +139,5 @@
 
     --headline-top: calc(126.7 * var(--u));
     --action-bottom: calc(98 * var(--u));
-
-    --counter-right: calc(20 * var(--u));
-    --counter-bottom: calc(24 * var(--u));
   }
 }

@@ -72,7 +72,7 @@ export function Hero() {
 
     const imagesPromise = loadImages(
       [BARE_LOG_URL, MOSS_LOG_URL],
-      () => {},
+      undefined,
       controller.signal,
     ).catch((err: unknown) => {
       if (cancelled || controller.signal.aborted) {

@@ -211,7 +211,7 @@ export function Sections() {
   const [activeFilter, setActiveFilter] = useState<EssayFilter>("All");
   const [selectedEssay, setSelectedEssay] = useState<EssayItem | null>(() => {
     if (typeof window === "undefined") return null;
-    const match = window.location.hash.match(/^#essay\/(.+)$/);
+    const match = window.location.hash.match(/^#essay\/([a-z0-9-]+)$/);
     if (!match) return null;
     return ESSAYS.find((e) => e.id === match[1]) ?? null;
   });
@@ -312,7 +312,7 @@ export function Sections() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      const match = window.location.hash.match(/^#essay\/(.+)$/);
+      const match = window.location.hash.match(/^#essay\/([a-z0-9-]+)$/);
       if (match) {
         const found = ESSAYS.find((e) => e.id === match[1]) ?? null;
         setSelectedEssay(found);

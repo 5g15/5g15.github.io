@@ -60,6 +60,16 @@ test("production dist/ contains no exposed source maps", () => {
   assert.deepEqual(mapFiles, [], `Unexpected source map files in dist/: ${mapFiles.join(", ")}`);
 });
 
+test("production dist/_headers enforces Cloudflare Pages HTTP security headers", () => {
+  const headers = readFileSync("dist/_headers", "utf8");
+  assert.match(headers, /X-Frame-Options:\s*DENY/);
+  assert.match(headers, /X-Content-Type-Options:\s*nosniff/);
+  assert.match(headers, /Referrer-Policy:\s*strict-origin-when-cross-origin/);
+  assert.match(headers, /Strict-Transport-Security:\s*max-age=31536000/);
+  assert.match(headers, /Content-Security-Policy:.*frame-ancestors 'none'/);
+  assert.match(headers, /Content-Security-Policy:.*script-src 'self'(?:;|$)/);
+});
+
 test("src/ contains zero unsafe DOM sinks and protects all target=_blank links", () => {
   const srcFiles = walkFiles("src").filter((f) => /\.(ts|tsx)$/.test(f));
   const forbiddenSink =
