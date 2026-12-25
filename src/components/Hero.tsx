@@ -135,7 +135,7 @@ export function Hero() {
         </h1>
 
         <p ref={leadRef} className={`${styles.bodyCopy} ${styles.lead}`}>
-          Personal research, financial essays, and projects spanning economics,
+          Personal research, internships, and projects spanning economics,
           business, and AI.
         </p>
       </div>

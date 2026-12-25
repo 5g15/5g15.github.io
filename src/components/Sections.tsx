@@ -1,16 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Code2, FlaskConical, Sprout } from "lucide-react";
 import {
-  ACHIEVEMENTS,
+  AWARDS,
+  AWARD_FILTERS,
   CRAFTLINE_URL,
-  ESSAYS,
-  ESSAY_FILTERS,
+  EXPERIENCE,
   PROJECTS,
   RAFFLES_SUBJECTS,
   SOCIAL_LINKS,
-  type EssayBlock,
-  type EssayFilter,
-  type EssayItem,
+  type AwardFilter,
   type ProjectMedia,
   type ProjectTheme,
 } from "../data/content";
@@ -36,117 +34,6 @@ function renderScientificNames(text: string) {
   return parts.map((part, i) =>
     part === "Peperomia pellucida" ? <em key={i}>{part}</em> : part,
   );
-}
-
-/** Lightweight safe inline formatter for **bold**, *italic*, and `code` tokens inside essay prose. */
-function renderInlineFormatting(text: string): ReactNode[] {
-  const pattern = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
-  const segments = text.split(pattern);
-  return segments.map((segment, i) => {
-    if (segment.startsWith("**") && segment.endsWith("**")) {
-      return <strong key={i}>{segment.slice(2, -2)}</strong>;
-    }
-    if (segment.startsWith("*") && segment.endsWith("*")) {
-      return <em key={i}>{segment.slice(1, -1)}</em>;
-    }
-    if (segment.startsWith("`") && segment.endsWith("`")) {
-      return (
-        <code key={i} className={styles.inlineCode}>
-          {segment.slice(1, -1)}
-        </code>
-      );
-    }
-    return segment;
-  });
-}
-
-function renderEssayBlock(block: EssayBlock, index: number): ReactNode {
-  switch (block.type) {
-    case "heading":
-      return (
-        <h3 key={`h-${index}`} className={styles.essaySubHeading}>
-          {block.text}
-        </h3>
-      );
-    case "paragraph":
-      return (
-        <p key={`p-${index}`} className={styles.modalParagraph}>
-          {renderInlineFormatting(block.text)}
-        </p>
-      );
-    case "quote":
-      return (
-        <figure key={`q-${index}`} className={styles.quoteFigure}>
-          <blockquote className={styles.pullQuote}>
-            “{renderInlineFormatting(block.text)}”
-          </blockquote>
-          {block.attribution && (
-            <figcaption className={styles.quoteAttribution}>
-              — {block.attribution}
-            </figcaption>
-          )}
-        </figure>
-      );
-    case "table":
-      return (
-        <figure key={`t-${index}`} className={styles.tableFigure}>
-          <figcaption className={styles.tableCaption}>{block.caption}</figcaption>
-          <div className={styles.tableScroll}>
-            <table className={styles.essayTable}>
-              <thead>
-                <tr>
-                  {block.headers.map((header, hi) => (
-                    <th key={hi} scope="col">
-                      {header}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {block.rows.map((row, ri) => (
-                  <tr key={ri}>
-                    {row.map((cell, ci) =>
-                      ci === 0 ? (
-                        <th key={ci} scope="row">
-                          {cell}
-                        </th>
-                      ) : (
-                        <td key={ci}>{cell}</td>
-                      ),
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {block.note && <p className={styles.tableNote}>{block.note}</p>}
-        </figure>
-      );
-    case "equation":
-      return (
-        <figure key={`eq-${index}`} className={styles.equationBox}>
-          <code className={styles.equationFormula}>{block.formula}</code>
-          <figcaption className={styles.equationCaption}>
-            {block.caption}
-          </figcaption>
-        </figure>
-      );
-    case "list": {
-      const ListTag = block.ordered ? "ol" : "ul";
-      return (
-        <ListTag
-          key={`l-${index}`}
-          className={
-            block.ordered ? styles.essayOrderedList : styles.essayBulletList
-          }
-        >
-          {block.items.map((item, ii) => (
-            <li key={ii}>{renderInlineFormatting(item)}</li>
-          ))}
-        </ListTag>
-      );
-    }
-  }
 }
 
 function renderProjectMedia(media: ProjectMedia) {
@@ -208,20 +95,12 @@ function formatSingaporeTime(date: Date): string {
 }
 
 export function Sections() {
-  const [activeFilter, setActiveFilter] = useState<EssayFilter>("All");
-  const [selectedEssay, setSelectedEssay] = useState<EssayItem | null>(() => {
-    if (typeof window === "undefined") return null;
-    const match = window.location.hash.match(/^#essay\/([a-z0-9-]+)$/);
-    if (!match) return null;
-    return ESSAYS.find((e) => e.id === match[1]) ?? null;
-  });
-  const [readProgress, setReadProgress] = useState(0);
+  const [activeAwardFilter, setActiveAwardFilter] = useState<AwardFilter>("All");
   const [sgtTime, setSgtTime] = useState<string>(() =>
     formatSingaporeTime(new Date()),
   );
   const [copiedEmail, setCopiedEmail] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const modalBackdropRef = useRef<HTMLDivElement>(null);
   const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -259,30 +138,15 @@ export function Sections() {
     }, 2000);
   };
 
-  const openEssay = (essay: EssayItem) => {
-    setSelectedEssay(essay);
-    setReadProgress(0);
-    if (typeof window !== "undefined") {
-      window.history.replaceState(null, "", `#essay/${essay.id}`);
-    }
-  };
-
-  const closeEssay = () => {
-    setSelectedEssay(null);
-    setReadProgress(0);
-    if (typeof window !== "undefined" && window.location.hash.startsWith("#essay/")) {
-      window.history.replaceState(
-        null,
-        "",
-        `${window.location.pathname}${window.location.search}`,
-      );
-    }
-  };
-
-  const visibleEssays =
-    activeFilter === "All"
-      ? ESSAYS
-      : ESSAYS.filter((essay) => essay.filters.includes(activeFilter));
+  const visibleAwards =
+    activeAwardFilter === "All"
+      ? AWARDS
+      : activeAwardFilter === "Academic & Research"
+        ? AWARDS.filter(
+            (award) =>
+              award.category === "Academic" || award.category === "Research",
+          )
+        : AWARDS.filter((award) => award.category === activeAwardFilter);
 
   useEffect(() => {
     const root = containerRef.current;
@@ -310,61 +174,6 @@ export function Sections() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const handleHashChange = () => {
-      const match = window.location.hash.match(/^#essay\/([a-z0-9-]+)$/);
-      if (match) {
-        const found = ESSAYS.find((e) => e.id === match[1]) ?? null;
-        setSelectedEssay(found);
-        setReadProgress(0);
-      } else {
-        setSelectedEssay(null);
-        setReadProgress(0);
-      }
-    };
-    window.addEventListener("hashchange", handleHashChange);
-    return () => window.removeEventListener("hashchange", handleHashChange);
-  }, []);
-
-  useEffect(() => {
-    if (!selectedEssay) return;
-
-    if (modalBackdropRef.current) {
-      modalBackdropRef.current.scrollTop = 0;
-    }
-    setReadProgress(0);
-
-    const previousBodyOverflow = document.body.style.overflow;
-    const previousHtmlOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        closeEssay();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousBodyOverflow;
-      document.documentElement.style.overflow = previousHtmlOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [selectedEssay]);
-
-  const handleModalScroll = () => {
-    const el = modalBackdropRef.current;
-    if (!el) return;
-    const maxScroll = el.scrollHeight - el.clientHeight;
-    if (maxScroll <= 0) {
-      setReadProgress(0);
-      return;
-    }
-    const pct = Math.min(100, Math.max(0, (el.scrollTop / maxScroll) * 100));
-    setReadProgress(pct);
-  };
-
   return (
     <div ref={containerRef} className={styles.sectionsShell}>
       {/* 1. About */}
@@ -385,10 +194,10 @@ export function Sections() {
               and ground-up civic sustainability.
             </p>
             <p className={styles.prose}>
-              I write financial essays and market structure research spanning
-              economics, business, and AI, investigate sustainable environmental
-              chemistry, and build neighbourhood sustainability initiatives such
-              as Green Horizons in Marsiling.
+              I explore macroeconomics, equities research, and applied AI,
+              investigate sustainable environmental chemistry, and build
+              neighbourhood sustainability initiatives such as Green Horizons in
+              Marsiling.
             </p>
             <div className={styles.pillRow}>
               {SOCIAL_LINKS.map((link) => (
@@ -554,85 +363,71 @@ export function Sections() {
         </div>
       </section>
 
-      {/* 3. Achievements */}
+      {/* 3. Experience */}
       <section
-        id="achievements"
+        id="experience"
         className={styles.section}
-        aria-labelledby="achievements-heading"
+        aria-labelledby="experience-heading"
       >
         <div className={styles.sectionHeader} data-reveal>
-          <span className={styles.sectionTag}>03 / Milestones</span>
-          <h2 id="achievements-heading" className={styles.sectionTitle}>
+          <span className={styles.sectionTag}>03 / Experience</span>
+          <h2 id="experience-heading" className={styles.sectionTitle}>
             <span className={styles.titleNum}>3.</span>{" "}
-            <span className={styles.titleSerif}>Achievements</span>
+            <span className={styles.titleSerif}>Experience</span>
           </h2>
         </div>
 
-        <div className={styles.achievementsList}>
-          {ACHIEVEMENTS.map((item) => (
-            <article
-              key={item.id}
-              className={`${styles.glass} ${styles.achievementRow}`}
-              data-reveal
-            >
-              <div className={styles.achievementMeta}>
-                <span className={styles.achievementBadge}>{item.badge}</span>
-                <span className={styles.achievementYear}>{item.year}</span>
-              </div>
-              <div className={styles.achievementBody}>
-                <h3 className={styles.achievementTitle}>
-                  {renderScientificNames(item.title)}
+        <ol className={styles.experienceTimeline}>
+          {EXPERIENCE.map((item) => (
+            <li key={item.id} className={styles.timelineItem} data-reveal>
+              <span className={styles.timelineDot} aria-hidden="true" />
+              <article className={`${styles.glass} ${styles.experienceCard}`}>
+                <div className={styles.experienceMeta}>
+                  <span className={styles.experiencePeriod}>{item.period}</span>
+                  <span className={styles.experienceSep} aria-hidden="true">
+                    ·
+                  </span>
+                  <span className={styles.experienceDomain}>{item.domain}</span>
+                </div>
+                <h3 className={styles.experienceTitle}>
+                  {item.role}, {item.organization}
                 </h3>
-                <p className={styles.achievementOrg}>{item.organization}</p>
-                <p className={styles.prose}>
-                  {renderScientificNames(item.description)}
-                </p>
-                {item.links && item.links.length > 0 && (
-                  <div className={styles.achievementLinks}>
-                    {item.links.map((link) => (
-                      <a
-                        key={link.href}
-                        href={safeHref(link.href)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`${styles.glass} ${styles.compactPill}`}
-                      >
-                        {link.label} <span aria-hidden="true">↗</span>
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </article>
+                <p className={styles.experienceSummary}>{item.summary}</p>
+              </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      {/* 4. Essays and Blogs */}
+      {/* 4. Honours & Awards */}
       <section
-        id="essays"
+        id="awards"
         className={styles.section}
-        aria-labelledby="essays-heading"
+        aria-labelledby="awards-heading"
       >
         <div className={styles.sectionHeaderRow} data-reveal>
           <div className={styles.sectionHeader}>
-            <span className={styles.sectionTag}>04 / Writing</span>
-            <h2 id="essays-heading" className={styles.sectionTitle}>
+            <span className={styles.sectionTag}>04 / Recognition</span>
+            <h2 id="awards-heading" className={styles.sectionTitle}>
               <span className={styles.titleNum}>4.</span>{" "}
-              <span className={styles.titleSerif}>Essays and Blogs</span>
+              <span className={styles.titleSerif}>Honours &amp; Awards</span>
             </h2>
           </div>
 
-          <div className={styles.filterBar} role="tablist" aria-label="Filter essays">
-            {ESSAY_FILTERS.map((filter) => {
-              const active = activeFilter === filter;
+          <div
+            className={styles.filterBar}
+            role="tablist"
+            aria-label="Filter honours and awards"
+          >
+            {AWARD_FILTERS.map((filter) => {
+              const active = activeAwardFilter === filter;
               return (
                 <button
                   key={filter}
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setActiveFilter(filter)}
+                  onClick={() => setActiveAwardFilter(filter)}
                   className={
                     active
                       ? `${styles.filterPill} ${styles.filterPillActive}`
@@ -646,33 +441,20 @@ export function Sections() {
           </div>
         </div>
 
-        <div className={styles.essaysGrid} data-reveal>
-          {visibleEssays.map((essay) => (
+        <div className={styles.awardsGrid} data-reveal>
+          {visibleAwards.map((award) => (
             <article
-              key={essay.id}
-              className={`${styles.glass} ${styles.essayCard}`}
+              key={award.id}
+              className={`${styles.glass} ${styles.awardCard}`}
             >
-              <div className={styles.cardTopRow}>
-                <span className={styles.metaBadge}>{essay.tag}</span>
-                <span className={styles.metaMuted}>
-                  {essay.date} · {essay.readTime}
+              <div className={styles.awardMeta}>
+                <span className={styles.awardCategoryPill}>
+                  {award.category}
                 </span>
+                <span className={styles.awardYear}>{award.year}</span>
               </div>
-
-              <h3 className={styles.essayTitle}>{essay.title}</h3>
-              <p className={styles.essaySubtitle}>{essay.subtitle}</p>
-              <p className={styles.essayCardBlurb}>{essay.cardBlurb}</p>
-
-              <div className={styles.essayFooter}>
-                <span className={styles.metaMuted}>{essay.footerLabel}</span>
-                <button
-                  type="button"
-                  className={styles.readButton}
-                  onClick={() => openEssay(essay)}
-                >
-                  Read essay
-                </button>
-              </div>
+              <h3 className={styles.awardTitle}>{award.title}</h3>
+              <p className={styles.awardContext}>{award.context}</p>
             </article>
           ))}
         </div>
@@ -841,82 +623,6 @@ export function Sections() {
           </a>
         </div>
       </footer>
-
-      {/* Essay Reader Modal */}
-      {selectedEssay && (
-        <div
-          ref={modalBackdropRef}
-          onScroll={handleModalScroll}
-          className={styles.modalBackdrop}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="essay-modal-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeEssay();
-          }}
-        >
-          <div className={styles.readingProgressTrack} aria-hidden="true">
-            <div
-              className={styles.readingProgressFill}
-              style={{ width: `${readProgress}%` }}
-            />
-          </div>
-
-          <article className={`${styles.glass} ${styles.modalPanel}`}>
-            <div className={styles.modalHeader}>
-              <div className={styles.modalMeta}>
-                <span className={styles.metaBadge}>{selectedEssay.tag}</span>
-                <span className={styles.metaMuted}>
-                  {selectedEssay.date} · {selectedEssay.readTime}
-                </span>
-              </div>
-              <button
-                type="button"
-                className={`${styles.glass} ${styles.closeButton}`}
-                onClick={closeEssay}
-                aria-label="Close essay reader"
-              >
-                Close ×
-              </button>
-            </div>
-
-            <div className={styles.modalInner}>
-              <h2 id="essay-modal-title" className={styles.modalTitle}>
-                {selectedEssay.title}
-              </h2>
-              <p className={styles.modalSubtitle}>{selectedEssay.subtitle}</p>
-
-              <div className={styles.thesisBox}>
-                <strong className={styles.thesisLabel}>Key Thesis — </strong>
-                {selectedEssay.keyThesis}
-              </div>
-
-              <ul className={styles.keyPointsList}>
-                {selectedEssay.takeaways.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-
-              <div className={styles.modalBody}>
-                {selectedEssay.body.map((block, index) =>
-                  renderEssayBlock(block, index),
-                )}
-              </div>
-
-              <section className={styles.referencesSection} aria-labelledby="references-heading">
-                <h3 id="references-heading" className={styles.referencesHeading}>
-                  References &amp; Further Reading
-                </h3>
-                <ul className={styles.referencesList}>
-                  {selectedEssay.references.map((ref) => (
-                    <li key={ref}>{renderInlineFormatting(ref)}</li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-          </article>
-        </div>
-      )}
     </div>
   );
 }

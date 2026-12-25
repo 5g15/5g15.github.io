@@ -42,23 +42,33 @@ export interface ProjectItem {
   media?: ProjectMedia;
 }
 
-export interface AchievementItem {
+export interface ExperienceItem {
   id: string;
-  year: string;
-  badge: string;
-  title: string;
+  period: string;
+  domain: string;
+  role: string;
   organization: string;
-  description: string;
-  links?: ExternalLink[];
+  summary: string;
 }
 
-export {
-  ESSAYS,
-  ESSAY_FILTERS,
-  type EssayBlock,
-  type EssayFilter,
-  type EssayItem,
-} from "./essays";
+export type AwardCategory = "Sports" | "Academic" | "Research" | "Service";
+
+export const AWARD_FILTERS = [
+  "All",
+  "Academic & Research",
+  "Sports",
+  "Service",
+] as const;
+
+export type AwardFilter = (typeof AWARD_FILTERS)[number];
+
+export interface AwardItem {
+  id: string;
+  category: AwardCategory;
+  year: string;
+  title: string;
+  context: string;
+}
 
 export const CRAFTLINE_URL = "https://craftlinestudio.pages.dev/";
 
@@ -212,79 +222,94 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const ACHIEVEMENTS: AchievementItem[] = [
+export const EXPERIENCE: ExperienceItem[] = [
   {
     id: "maybank-macro-research",
-    year: "Upcoming",
-    badge: "Macro Research",
-    title: "Macro Research Intern, Maybank Investment Banking Group",
-    organization: "Maybank Investment Banking Group · Singapore",
-    description:
-      "Assisting with Singapore and ASEAN trade, policy changes, and macroeconomic data research.",
+    period: "Upcoming",
+    domain: "Macro Research",
+    role: "Macro Research Intern",
+    organization: "Maybank Investment Banking Group",
+    summary:
+      "Supporting Singapore and ASEAN trade, policy changes, and macroeconomic data research.",
+  },
+  {
+    id: "craftline-web-studio",
+    period: "Live Venture",
+    domain: "Web Engineering",
+    role: "Founder",
+    organization: "Craftline Web Studio",
+    summary:
+      "Building fast, mobile-first websites for local Singapore SMEs using a spec-first free preview model, React, Vite, and S$0/month Cloudflare Pages hosting.",
+  },
+  {
+    id: "green-horizons-marsiling",
+    period: "2024 – 2026",
+    domain: "Civic Leadership",
+    role: "Project Lead",
+    organization: "Green Horizons (Marsiling)",
+    summary:
+      "Student-led food waste diversion initiative in partnership with Marsiling Grassroots Organisations & People's Association — HDB composting stations and resident workshops.",
   },
   {
     id: "sac-capital-equities",
-    year: "2024",
-    badge: "Equities Research",
-    title: "Equities Research Intern, SAC Capital",
-    organization: "SAC Capital · Singapore",
-    description:
+    period: "2024",
+    domain: "Equities Research",
+    role: "Equities Research Intern",
+    organization: "SAC Capital",
+    summary:
       "Shadowed equities analysts on SGX-listed companies, attended corporate earnings briefings, and completed 1-on-1 Bloomberg Terminal training basics.",
   },
+];
+
+export const AWARDS: AwardItem[] = [
   {
-    id: "nsg-fencing-judo",
+    id: "nsg-fencing-team",
+    category: "Sports",
     year: "2025 – 2026",
-    badge: "Sports",
     title: "A Division NSG Fencing Championships (2nd Place, Team)",
-    organization: "Raffles Institution Fencing · National School Games",
-    description:
-      "Represented Raffles Institution Fencing to a 2nd-place team finish at the A Division National School Games; also placed 5th at the 2023 B Division NSG Judo Championships.",
+    context: "Raffles Institution Fencing team.",
   },
   {
-    id: "ri-colours-award-fencing",
+    id: "ri-colours-award",
+    category: "Sports",
     year: "2025 – 2026",
-    badge: "Colours Award",
-    title: "Raffles Institution Colours Award (Fencing)",
-    organization: "Raffles Institution · Sporting Excellence & Leadership",
-    description:
-      "Awarded the Raffles Institution Colours Award in recognition of varsity representation, dedication, and competitive achievement in Fencing.",
+    title: "Colours Award",
+    context: "Raffles Institution co-curricular recognition.",
   },
   {
-    id: "green-horizons-partnership",
+    id: "community-service-team-award",
+    category: "Service",
     year: "2024 – 2026",
-    badge: "Civic Leadership",
-    title: "Community Service Team Award (Environment) — Green Horizons",
-    organization: "Marsiling Grassroots Organisations · People's Association",
-    description:
-      "Led Marsiling Grassroots Organisations & People's Association household composting workshops and installations.",
-    links: GREEN_HORIZONS_LINKS,
+    title: "Community Service Team Award (Environment)",
+    context: "Raffles Junior College, awarded for Green Horizons.",
   },
   {
-    id: "ri-academic-excellence",
+    id: "y5-academic-excellence",
+    category: "Academic",
     year: "2025",
-    badge: "Academic",
-    title: "Year 5 Promotional Examination Academic Excellence Award & H3 Economics",
-    organization: "Raffles Institution · GCE A-Levels (PCME)",
-    description:
-      "Raffles Institution; pursuing H3 Economics alongside PCME.",
+    title: "Year 5 Promotional Examination Academic Excellence Award",
+    context: "Raffles Institution (PCME with H3 Economics).",
   },
   {
-    id: "ysc-distinction",
+    id: "ysc-sysf-distinction",
+    category: "Research",
     year: "2024",
-    badge: "Science Research",
-    title: "Certificate of Distinction — 29th Youth Science Conference (YSC)",
-    organization: "Science Centre Singapore · Environmental Research",
-    description:
-      "Awarded Certificate of Distinction for experimental research evaluating Peperomia pellucida and okra mucilage for methylene blue textile dye filtration at pH 10.",
-    links: FILTRATION_SLIDES_LINKS,
+    title: "29th Youth Science Conference / SYSF Distinction",
+    context:
+      "Certificate of Distinction for natural mucilage textile dye filtration.",
+  },
+  {
+    id: "nsg-judo",
+    category: "Sports",
+    year: "2023",
+    title: "B Division NSG Judo Championships (5th Place)",
+    context: "National School Games representation.",
   },
   {
     id: "soo-tat-kun-history-prize",
+    category: "Academic",
     year: "2023",
-    badge: "First in Cohort",
     title: "Soo Tat Kun History Prize",
-    organization: "Raffles Institution · Year 3 Academic Award",
-    description:
-      "Awarded First in Cohort for History (Year 3, Raffles Institution) for historical analysis, primary source evaluation, and structured argumentation.",
+    context: "First in Cohort for History (Year 3, Raffles Institution).",
   },
 ];

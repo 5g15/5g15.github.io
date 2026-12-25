@@ -11,8 +11,8 @@ const NAV_LINKS = [
   { label: "Home", href: "#home", external: false },
   { label: "About", href: "#about", external: false },
   { label: "Projects", href: "#projects", external: false },
-  { label: "Achievements", href: "#achievements", external: false },
-  { label: "Essays", href: "#essays", external: false },
+  { label: "Experience", href: "#experience", external: false },
+  { label: "Awards", href: "#awards", external: false },
   { label: "Craftline ↗", href: CRAFTLINE_URL, external: true },
   { label: "Instagram", href: "https://instagram.com/5g15isaac", external: true },
 ] as const;
@@ -21,8 +21,8 @@ const DRAWER_LINKS = [
   { index: "00", label: "Home", href: "#home", external: false },
   { index: "01", label: "About", href: "#about", external: false },
   { index: "02", label: "Personal Projects", href: "#projects", external: false },
-  { index: "03", label: "Achievements", href: "#achievements", external: false },
-  { index: "04", label: "Essays and Blogs", href: "#essays", external: false },
+  { index: "03", label: "Experience", href: "#experience", external: false },
+  { index: "04", label: "Honours & Awards", href: "#awards", external: false },
 ] as const;
 
 export function Nav({ ref }: NavProps) {
