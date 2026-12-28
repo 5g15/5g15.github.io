@@ -65,9 +65,29 @@ test("production dist/_headers enforces Cloudflare Pages HTTP security headers",
   assert.match(headers, /X-Frame-Options:\s*DENY/);
   assert.match(headers, /X-Content-Type-Options:\s*nosniff/);
   assert.match(headers, /Referrer-Policy:\s*strict-origin-when-cross-origin/);
+  assert.match(headers, /Permissions-Policy:.*camera=\(\).*microphone=\(\).*geolocation=\(\).*payment=\(\)/);
   assert.match(headers, /Strict-Transport-Security:\s*max-age=31536000/);
+  assert.match(headers, /Content-Security-Policy:.*default-src 'none'/);
   assert.match(headers, /Content-Security-Policy:.*frame-ancestors 'none'/);
   assert.match(headers, /Content-Security-Policy:.*script-src 'self'(?:;|$)/);
+  assert.doesNotMatch(headers, /img-src[^;]*\bhttps:(?:;|\s|$)/);
+  assert.doesNotMatch(headers, /style-src\s+[^;]*'unsafe-inline'/);
+  assert.match(headers, /style-src-attr 'unsafe-inline'/);
+});
+
+test("production dist/ bundle contains no exposed secret patterns", () => {
+  const distTextFiles = walkFiles("dist").filter((f) => /\.(html|js|css|txt|xml)$/.test(f));
+  const secretPattern =
+    /(AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|github_pat_[0-9A-Za-z_]{20,}|sk_live_[0-9A-Za-z]{16,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|service_role)/;
+
+  for (const file of distTextFiles) {
+    const content = readFileSync(file, "utf8");
+    assert.equal(
+      secretPattern.test(content),
+      false,
+      `Potential secret pattern detected in built asset ${file}`,
+    );
+  }
 });
 
 test("src/ contains zero unsafe DOM sinks and protects all target=_blank links", () => {
