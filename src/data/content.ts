@@ -72,12 +72,26 @@ export interface AwardItem {
 
 export const CRAFTLINE_URL = "https://craftlinestudio.pages.dev/";
 
-export const SOCIAL_LINKS = [
-  { label: "Craftline Studio", href: CRAFTLINE_URL },
-  { label: "Instagram · @5g15isaac", href: "https://instagram.com/5g15isaac" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/isaac-chong-041755327" },
-  { label: "GitHub · 5g15", href: "https://github.com/5g15" },
-] as const;
+export type SocialBrand = "craftline" | "instagram" | "linkedin" | "github";
+
+export const SOCIAL_LINKS: ReadonlyArray<{
+  brand: SocialBrand;
+  label: string;
+  href: string;
+}> = [
+  { brand: "craftline", label: "Craftline Studio", href: CRAFTLINE_URL },
+  {
+    brand: "instagram",
+    label: "Instagram · @5g15isaac",
+    href: "https://instagram.com/5g15isaac",
+  },
+  {
+    brand: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/isaac-chong-041755327",
+  },
+  { brand: "github", label: "GitHub · 5g15", href: "https://github.com/5g15" },
+];
 
 export const GREEN_HORIZONS_LINKS: ExternalLink[] = [
   { label: "Facebook Post", href: "https://www.facebook.com/share/p/199H9jUmPm/" },
@@ -225,12 +239,12 @@ export const PROJECTS: ProjectItem[] = [
 export const EXPERIENCE: ExperienceItem[] = [
   {
     id: "maybank-macro-research",
-    period: "Upcoming",
+    period: "Planned",
     domain: "Macro Research",
     role: "Macro Research Intern",
     organization: "Maybank Investment Banking Group",
     summary:
-      "Supporting Singapore and ASEAN trade, policy changes, and macroeconomic data research.",
+      "Planned internship focused on Singapore and ASEAN macroeconomic research.",
   },
   {
     id: "craftline-web-studio",

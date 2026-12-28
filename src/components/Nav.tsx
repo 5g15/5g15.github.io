@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { label: "Experience", href: "#experience", external: false },
   { label: "Awards", href: "#awards", external: false },
   { label: "Craftline ↗", href: CRAFTLINE_URL, external: true },
-  { label: "Instagram", href: "https://instagram.com/5g15isaac", external: true },
+  { label: "Instagram ↗", href: "https://instagram.com/5g15isaac", external: true },
 ] as const;
 
 const DRAWER_LINKS = [
