@@ -168,9 +168,10 @@
 
 .pillRow {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
   gap: 12px;
   margin-top: 8px;
+  width: 100%;
   max-width: 540px;
 }
 
@@ -182,11 +183,14 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  max-width: 100%;
   border-radius: 999px;
   font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: -0.015em;
   white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition:
     transform 220ms var(--hover-ease),
     box-shadow 220ms var(--hover-ease),
@@ -254,8 +258,10 @@
   }
 }
 
-.brandPillBtn:hover {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .brandPillBtn:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .brandPillBtn:active,
@@ -270,7 +276,7 @@
 
 .socialPill {
   min-height: 46px;
-  padding: 0 18px;
+  padding: 10px 18px;
   font-size: 13.5px;
 }
 
@@ -1246,7 +1252,22 @@
 @media (max-width: 519px) {
   .contactBtn {
     width: 100%;
+    padding: 13px 18px;
+    font-size: 14px;
     justify-content: center;
+    flex-wrap: wrap;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .socialPill {
+    padding: 10px 14px;
+    font-size: 13px;
+    flex-wrap: wrap;
+    white-space: normal;
+    text-align: center;
   }
 }
 
